@@ -339,7 +339,7 @@
 
         <div id="header-user-info" class="hidden flex items-center space-x-2.5">
             <div class="text-right mr-1">
-                <span id="user-balance" class="text-sm font-extrabold text-white block leading-none">10,000.00</span>
+                <span id="user-balance" class="text-sm font-extrabold text-white block leading-none">0.00</span>
                 <span class="text-[11px] text-sky-200 font-semibold">LKR</span>
             </div>
             <button onclick="openDepositNoticeModal()" class="sm-lime-btn text-white text-sm font-bold px-3.5 py-2 rounded-md shadow">
@@ -364,10 +364,10 @@
         <div class="p-4 space-y-4">
             <div class="rounded-xl overflow-hidden shadow-md bg-gradient-to-r from-[#0b223d] via-[#144374] to-[#1d63b8] text-white p-5 relative">
                 <div class="relative z-10 w-4/5">
-                    <p class="text-xs font-extrabold text-sky-200 uppercase tracking-wider">FXBET WELCOME OFFER</p>
-                    <h2 class="text-base font-extrabold leading-snug mt-1">WELCOME BONUS ON YOUR 1ST DEPOSIT UP TO 10000 LKR</h2>
+                    <p class="text-xs font-extrabold text-sky-200 uppercase tracking-wider">FXBET ACCOUNT</p>
+                    <h2 class="text-base font-extrabold leading-snug mt-1">START WITH 0.00 LKR BALANCE &amp; DEPOSIT VIA AGENT</h2>
                 </div>
-                <i class="fas fa-gift text-6xl text-white/15 absolute right-4 bottom-3"></i>
+                <i class="fas fa-wallet text-6xl text-white/15 absolute right-4 bottom-3"></i>
             </div>
 
             <div class="grid grid-cols-4 gap-2">
@@ -423,11 +423,11 @@
 
                 <div class="bg-white rounded-lg px-4 py-2.5 border border-blue-200 shadow-sm flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-full bg-blue-50 text-[#144374] flex items-center justify-center shrink-0 text-base">
-                        <i class="fas fa-futbol"></i>
+                        <i class="fas fa-wallet"></i>
                     </div>
                     <div class="flex-1">
-                        <label class="block text-xs text-[#144374] font-extrabold">Bonus for sports</label>
-                        <p class="text-sm text-slate-700 font-medium">First deposit bonus up to 10000 LKR</p>
+                        <label class="block text-xs text-[#144374] font-extrabold">Account balance</label>
+                        <p class="text-sm text-slate-700 font-medium">Starts at 0.00 LKR (No free 10,000 LKR bonus)</p>
                     </div>
                     <i class="fas fa-chevron-down text-slate-400 text-sm"></i>
                 </div>
@@ -903,7 +903,7 @@
                     <span class="text-xl font-black italic text-[#e11d48] tracking-tight leading-none">Aviator</span>
                 </div>
                 <div class="flex items-center space-x-3.5">
-                    <span id="aviator-top-bal" class="text-sm font-extrabold text-[#22c55e]">10,000.00 LKR</span>
+                    <span id="aviator-top-bal" class="text-sm font-extrabold text-[#22c55e]">0.00 LKR</span>
                     <button onclick="toggleAviatorMenu()" class="text-gray-300 hover:text-white p-1.5">
                         <i class="fas fa-bars text-base"></i>
                     </button>
@@ -1123,7 +1123,7 @@
                         <span id="minigame-badge" class="w-2 h-2 rounded-full bg-orange-400"></span>
                         <h1 id="minigame-title" class="text-base font-black tracking-wide leading-none">Crash</h1>
                     </div>
-                    <span id="minigame-bal-pill" class="text-[11px] font-extrabold text-emerald-400">10,000.00 LKR</span>
+                    <span id="minigame-bal-pill" class="text-[11px] font-extrabold text-emerald-400">0.00 LKR</span>
                 </div>
             </div>
 
@@ -1457,7 +1457,7 @@
                             </div>
 
                             <div class="text-center text-xs font-bold text-purple-200/90 pt-0.5">
-                                Balance <span id="plinko-board-balance" class="font-extrabold text-white">10,000.00 LKR</span>
+                                Balance <span id="plinko-board-balance" class="font-extrabold text-white">0.00 LKR</span>
                                 <span id="plinko-last-win-pill" class="ml-2 text-emerald-300 font-black"></span>
                             </div>
                         </div>
@@ -1584,7 +1584,7 @@
                             </div>
 
                             <div class="flex items-center justify-between text-[11px] font-extrabold px-1 pt-0.5 text-amber-100/90">
-                                <span>Balance: <strong id="aof-balance-label" class="text-emerald-300">10,000.00 LKR</strong></span>
+                                <span>Balance: <strong id="aof-balance-label" class="text-emerald-300">0.00 LKR</strong></span>
                                 <span id="aof-round-status-badge" class="text-amber-300">Row 1 / 8</span>
                             </div>
                         </div>
@@ -1709,7 +1709,7 @@
 
                         <!-- Bottom Balance & Result Bar -->
                         <div class="flex items-center justify-between text-[11px] font-extrabold px-1 text-slate-300">
-                            <span>Balance: <strong id="u7-balance-label" class="text-emerald-400">10,000.00 LKR</strong></span>
+                            <span>Balance: <strong id="u7-balance-label" class="text-emerald-400">0.00 LKR</strong></span>
                             <span id="u7-result-text" class="text-amber-300 truncate max-w-[60%] text-right">Pick Over 7, Equal 7 or Under 7</span>
                         </div>
                     </div>
@@ -1825,7 +1825,7 @@
         <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-blue-50/50">
             <div class="flex items-center space-x-3">
                 <i class="fas fa-wallet text-[#144374] text-lg"></i>
-                <span id="menu-balance" class="text-base font-extrabold text-slate-800">0 LKR</span>
+                <span id="menu-balance" class="text-base font-extrabold text-slate-800">0.00 LKR</span>
             </div>
             <button onclick="openDepositNoticeModal()" class="sm-lime-btn text-white text-sm font-bold px-4 py-2 rounded-lg shadow">Deposit</button>
         </div>
@@ -1972,7 +1972,7 @@
                 </button>
                 <h1 class="text-base font-extrabold tracking-wide uppercase">WITHDRAW FUNDS</h1>
             </div>
-            <span id="withdraw-top-bal" class="text-xs font-black text-sky-200 bg-white/10 px-2.5 py-1 rounded-full">10,000.00 LKR</span>
+            <span id="withdraw-top-bal" class="text-xs font-black text-sky-200 bg-white/10 px-2.5 py-1 rounded-full">0.00 LKR</span>
         </div>
 
         <div class="p-3.5 space-y-4">
@@ -2517,7 +2517,7 @@
             <div class="w-14 h-14 bg-blue-100 text-[#144374] rounded-full flex items-center justify-center mx-auto text-2xl"><i class="fas fa-check"></i></div>
             <div>
                 <h3 class="text-lg font-extrabold text-slate-800">Registration Successful!</h3>
-                <p class="text-xs text-slate-500 mt-1">Starting Balance: <strong class="text-[#144374]">10,000.00 LKR</strong></p>
+                <p class="text-xs text-slate-500 mt-1">Starting Balance: <strong class="text-[#144374]">0.00 LKR</strong></p>
             </div>
             <div class="bg-blue-50/70 rounded-xl p-3.5 space-y-2.5 text-left border border-blue-200">
                 <div class="flex justify-between items-center space-x-2">
@@ -2575,9 +2575,46 @@
     </nav>
 
     <script>
-        const DEFAULT_STARTING_BALANCE = 10000.00;
+        const DEFAULT_STARTING_BALANCE = 0.00;
         let currentRegTab = 'oneclick';
+
+        // Reset any stored account balances to 0 and remove free 10,000 LKR bonus on load
+        function resetAllStoredBalancesToZero() {
+            ['fxbet_gw_user', 'fxbet_registered_creds'].forEach(key => {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    try {
+                        const obj = JSON.parse(raw);
+                        if (obj && typeof obj === 'object') {
+                            obj.balance = 0.00;
+                            obj.freeBonus = 0;
+                            localStorage.setItem(key, JSON.stringify(obj));
+                        }
+                    } catch (_) {}
+                }
+            });
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith('fxbet_account')) {
+                    try {
+                        const val = JSON.parse(localStorage.getItem(k));
+                        if (Array.isArray(val)) {
+                            localStorage.setItem(k, JSON.stringify(val.map(a => ({ ...a, balance: 0.00, freeBonus: 0 }))));
+                        } else if (val && typeof val === 'object') {
+                            val.balance = 0.00;
+                            val.freeBonus = 0;
+                            localStorage.setItem(k, JSON.stringify(val));
+                        }
+                    } catch (_) {}
+                }
+            }
+        }
+
+        resetAllStoredBalancesToZero();
+
         let currentUser = JSON.parse(localStorage.getItem('fxbet_gw_user')) || null;
+        if (currentUser) currentUser.balance = 0.00;
+
         let myAviatorHistory = JSON.parse(localStorage.getItem('fxbet_my_aviator_history')) || [];
         let myCrashHistory = JSON.parse(localStorage.getItem('fxbet_my_crash_history')) || [];
         let activeMiniGame = 'Crash';
@@ -2637,7 +2674,7 @@
         // Under Or Over 7 state
         const U7_ODDS = { over: 2.3, equal: 5.8, under: 2.3 };
         const U7_PRESET_STAKES = [100, 200, 500, 1000, 2500, 5000];
-        let u7Choice = null; // 'over' | 'equal' | 'under'
+        let u7Choice = null;
         let u7Stake = 200;
         let u7PresetIndex = 1;
         let u7Die1 = 4;
@@ -2836,6 +2873,9 @@
                 currentUser.balance = parseFloat((parseFloat(currentUser.balance) - amt).toFixed(2));
                 localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
                 updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) {
+                    window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+                }
             }
 
             list.unshift(newReq);
@@ -3284,22 +3324,18 @@
             if (document.getElementById('plinko-board-balance')) document.getElementById('plinko-board-balance').innerText = formatted + ' LKR';
             if (document.getElementById('aof-balance-label')) document.getElementById('aof-balance-label').innerText = formatted + ' LKR';
             if (document.getElementById('u7-balance-label')) document.getElementById('u7-balance-label').innerText = formatted + ' LKR';
-            if (document.getElementById('aviator-menu-userid') && currentUser) {
-                document.getElementById('aviator-menu-userid').innerText = currentUser.id;
-            }
-            if (document.getElementById('deposit-modal-userid')) {
-                document.getElementById('deposit-modal-userid').innerText = currentUser ? currentUser.id : 'Guest';
-            }
-            updateMenuIdentityUI();
-            renderSecurityUI();
         }
 
+        // ==================== REGISTRATION & LOGIN ====================
         function setRegTab(tab) {
             currentRegTab = tab;
             ['oneclick', 'phone', 'email'].forEach(t => {
-                document.getElementById('reg-tab-' + t).classList.remove('tab-active');
+                const btn = document.getElementById('reg-tab-' + t);
+                if (btn) btn.classList.remove('tab-active');
             });
-            document.getElementById('reg-tab-' + tab).classList.add('tab-active');
+            const activeBtn = document.getElementById('reg-tab-' + tab);
+            if (activeBtn) activeBtn.classList.add('tab-active');
+
             document.getElementById('reg-phone-box').classList.toggle('hidden', tab !== 'phone');
             document.getElementById('reg-email-box').classList.toggle('hidden', tab !== 'email');
         }
@@ -3311,7 +3347,7 @@
                 return;
             }
             if (currentRegTab === 'email' && !document.getElementById('reg-email').value.trim()) {
-                showNotFoundCard('Email address required');
+                showNotFoundCard('E-mail required');
                 return;
             }
             document.getElementById('captcha-slider').value = 72;
@@ -3319,164 +3355,155 @@
             document.getElementById('captcha-modal').classList.remove('hidden');
         }
 
-        function closeCaptchaModal() { document.getElementById('captcha-modal').classList.add('hidden'); }
+        function closeCaptchaModal() {
+            document.getElementById('captcha-modal').classList.add('hidden');
+        }
 
         function moveBall(val) {
-            document.getElementById('captcha-ball').style.left = `calc(${val}% - 14px)`;
-            document.getElementById('slider-thumb').style.left = `calc(${val}% - 22px)`;
+            const pct = Math.max(8, Math.min(92, Number(val)));
+            document.getElementById('captcha-ball').style.left = pct + '%';
+            document.getElementById('slider-thumb').style.left = Math.max(2, Math.min(84, pct - 4)) + '%';
         }
 
         function checkGoal(val) {
-            const num = parseInt(val, 10);
+            const num = Number(val);
             if (num >= 35 && num <= 55) {
-                closeCaptchaModal();
-                createAccount();
+                setTimeout(() => {
+                    closeCaptchaModal();
+                    completeRegistration();
+                }, 220);
             } else {
-                setTimeout(() => { document.getElementById('captcha-slider').value = 72; moveBall(72); }, 250);
+                setTimeout(() => {
+                    document.getElementById('captcha-slider').value = 72;
+                    moveBall(72);
+                }, 250);
             }
         }
 
-        function randomDigits(len) {
-            let s = '';
-            for (let i = 0; i < len; i++) s += Math.floor(Math.random() * 10);
-            return s;
-        }
-
-        function createAccount() {
-            const generatedId = '19' + randomDigits(8);
+        function completeRegistration() {
+            const randomId = 'FX' + Math.floor(10000000 + Math.random() * 90000000);
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
             let pass = '';
             for (let i = 0; i < 8; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
 
-            const phoneInput = document.getElementById('reg-phone') ? document.getElementById('reg-phone').value.trim() : '';
-            const emailInput = document.getElementById('reg-email') ? document.getElementById('reg-email').value.trim() : '';
-            const countryInput = document.getElementById('reg-country') ? document.getElementById('reg-country').value : 'Sri Lanka';
+            const regPhone = document.getElementById('reg-phone')?.value?.trim() || '';
+            const regEmail = document.getElementById('reg-email')?.value?.trim() || '';
+            const regCountry = document.getElementById('reg-country')?.value || 'Sri Lanka';
 
-            const userData = {
-                id: generatedId,
+            const userObj = {
+                id: randomId,
                 password: pass,
-                phone: phoneInput,
-                email: emailInput,
-                country: countryInput,
-                balance: DEFAULT_STARTING_BALANCE
+                balance: DEFAULT_STARTING_BALANCE,
+                freeBonus: 0,
+                phone: regPhone,
+                email: regEmail,
+                country: regCountry
             };
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(userData));
-            localStorage.setItem('fxbet_registered_creds', JSON.stringify({
-                id: generatedId,
-                password: pass,
-                phone: phoneInput,
-                email: emailInput
-            }));
-            localStorage.setItem(`fxbet_profile_${generatedId}`, JSON.stringify({
-                phone: phoneInput,
-                email: emailInput,
-                country: countryInput,
-                regDate: new Date().toLocaleDateString('en-GB')
-            }));
-            localStorage.setItem(`fxbet_security_${generatedId}`, JSON.stringify({
-                password30: true,
-                question: false,
-                twofa: false,
-                phoneLinked: Boolean(phoneInput),
-                phoneNumber: phoneInput,
-                emailLogin: false
-            }));
+            localStorage.setItem('fxbet_registered_creds', JSON.stringify(userObj));
+            if (window.saveRegisteredUserToFirestore) window.saveRegisteredUserToFirestore(userObj);
 
-            document.getElementById('modal-username').innerText = generatedId;
+            document.getElementById('modal-username').innerText = randomId;
             document.getElementById('modal-password').innerText = pass;
             document.getElementById('success-modal').classList.remove('hidden');
         }
 
         function enterAppFromModal() {
+            const creds = JSON.parse(localStorage.getItem('fxbet_registered_creds'));
+            creds.balance = 0.00;
+            creds.freeBonus = 0;
             document.getElementById('success-modal').classList.add('hidden');
-            const userData = JSON.parse(localStorage.getItem('fxbet_gw_user'));
-            enterApp(userData, true);
+            enterApp(creds, true);
         }
 
         function setLoginTab(tab) {
-            ['email', 'phone'].forEach(t => document.getElementById('login-tab-' + t).classList.remove('tab-active'));
+            ['email', 'phone'].forEach(t => {
+                document.getElementById('login-tab-' + t).classList.remove('tab-active');
+            });
             document.getElementById('login-tab-' + tab).classList.add('tab-active');
-            document.getElementById('login-id').placeholder = tab === 'phone' ? 'Phone number (+94...)*' : 'Username, E-mail or ID*';
-            clearLoginError();
+            document.getElementById('login-id').placeholder = tab === 'phone' ? 'Phone number (e.g. +94 7X XXX XXXX)*' : 'Username, E-mail or ID*';
         }
 
         function clearLoginError() {
-            const box = document.getElementById('login-error-box');
-            if (box) box.classList.add('hidden');
+            const errBox = document.getElementById('login-error-box');
+            if (errBox) errBox.classList.add('hidden');
         }
 
         function showLoginError(msg) {
-            const box = document.getElementById('login-error-box');
-            const txt = document.getElementById('login-error-text');
-            if (txt) txt.innerText = msg;
-            if (box) box.classList.remove('hidden');
+            const errBox = document.getElementById('login-error-box');
+            const errText = document.getElementById('login-error-text');
+            if (errText) errText.innerText = msg;
+            if (errBox) errBox.classList.remove('hidden');
         }
 
         function handleLogin(e) {
             e.preventDefault();
+            clearLoginError();
+
             const idInput = document.getElementById('login-id').value.trim();
             const passInput = document.getElementById('login-pass').value.trim();
+            if (!idInput || !passInput) return;
 
             const savedCreds = JSON.parse(localStorage.getItem('fxbet_registered_creds'));
-            const savedUser = JSON.parse(localStorage.getItem('fxbet_gw_user'));
-
-            if (!savedCreds || !savedUser) {
-                showLoginError('No registered account found. Please register first to get your ID and password.');
+            if (!savedCreds) {
+                showLoginError('No registered account found on this device. Please register first.');
                 return;
             }
 
-            const matchesId =
-                idInput === savedCreds.id ||
-                (savedCreds.phone && idInput === savedCreds.phone) ||
-                (savedCreds.email && idInput.toLowerCase() === savedCreds.email.toLowerCase());
-            const matchesPass = passInput === savedCreds.password;
+            const normInputId = idInput.toLowerCase();
+            const matchedId = (savedCreds.id && savedCreds.id.toLowerCase() === normInputId) ||
+                              (savedCreds.email && savedCreds.email.toLowerCase() === normInputId) ||
+                              (savedCreds.phone && savedCreds.phone.replace(/\s+/g, '') === idInput.replace(/\s+/g, ''));
 
-            if (!matchesId || !matchesPass) {
-                showLoginError('Invalid ID or password. Please enter the exact credentials from your registration.');
+            if (!matchedId || savedCreds.password !== passInput) {
+                showLoginError('Invalid Username/ID or Password. Please check your credentials.');
                 return;
             }
 
-            clearLoginError();
-            if (typeof savedUser.balance !== 'number' || isNaN(savedUser.balance)) {
-                savedUser.balance = DEFAULT_STARTING_BALANCE;
-                localStorage.setItem('fxbet_gw_user', JSON.stringify(savedUser));
-            }
-            enterApp(savedUser, true);
+            savedCreds.balance = 0.00;
+            savedCreds.freeBonus = 0;
+            enterApp(savedCreds, true);
         }
 
-        function enterApp(user, withLoader = true) {
-            currentUser = user;
+        function togglePassword() {
+            const inp = document.getElementById('login-pass');
+            const eye = document.getElementById('pass-eye');
+            if (inp.type === 'password') { inp.type = 'text'; eye.classList.replace('fa-eye-slash', 'fa-eye'); }
+            else { inp.type = 'password'; eye.classList.replace('fa-eye', 'fa-eye-slash'); }
+        }
+
+        function enterApp(userObj, animate = true) {
+            currentUser = { ...userObj, balance: 0.00, freeBonus: 0 };
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
             document.getElementById('header-auth-btns').classList.add('hidden');
             document.getElementById('header-user-info').classList.remove('hidden');
             updateBalancesUI();
+            updateMenuIdentityUI();
+            renderSecurityUI();
             renderWithdrawalRequestsUI();
-            if (withLoader) navigateTo('app');
+            if (animate) navigateTo('app');
             else showScreenDirect('app');
         }
 
         function logout() {
+            stopAviatorLoops();
             stopCrashEngine();
             stopPlinkoTimers();
             stopAofAuto();
-            currentUser = null;
             localStorage.removeItem('fxbet_gw_user');
-            document.getElementById('header-auth-btns').classList.remove('hidden');
+            currentUser = null;
             document.getElementById('header-user-info').classList.add('hidden');
+            document.getElementById('header-auth-btns').classList.remove('hidden');
             updateMenuIdentityUI();
             navigateTo('register');
         }
 
-        function togglePassword() {
-            const p = document.getElementById('login-pass');
-            const eye = document.getElementById('pass-eye');
-            if (p.type === 'password') { p.type = 'text'; eye.classList.replace('fa-eye-slash', 'fa-eye'); }
-            else { p.type = 'password'; eye.classList.replace('fa-eye', 'fa-eye-slash'); }
+        function navClick(section) {
+            if (section === 'deposit') openDepositNoticeModal();
+            else showNotFoundCard('Bet slip');
         }
 
         function openDepositNoticeModal() {
-            if (document.getElementById('deposit-modal-userid')) {
-                document.getElementById('deposit-modal-userid').innerText = currentUser ? currentUser.id : 'Guest';
-            }
+            document.getElementById('deposit-modal-userid').innerText = currentUser ? currentUser.id : 'Guest';
             document.getElementById('deposit-notice-modal').classList.remove('hidden');
         }
 
@@ -3486,328 +3513,374 @@
 
         function triggerDepositAgentContact() {
             closeDepositNoticeModal();
-            showNotFoundCard('DIPOSIT AGENT desk');
+            showNotFoundCard('Deposit Agent chat');
         }
 
-        function navClick(section) {
-            if (!currentUser) { navigateTo('register'); return; }
-            if (section === 'deposit') openDepositNoticeModal();
-            else if (section === 'betslip') openAviatorHistoryModal();
-        }
-
+        // ==================== SPORTS BETTING ====================
         function placeSportsBet(selection, odds) {
-            if (!currentUser) { navigateTo('register'); return; }
+            if (!currentUser) {
+                navigateTo('register');
+                return;
+            }
             const stake = 100;
-            if (currentUser.balance < stake) { showNotFoundCard('Insufficient balance'); return; }
-            currentUser.balance = parseFloat((currentUser.balance - stake).toFixed(2));
-            const won = Math.random() < (0.85 / odds);
-            const payout = won ? parseFloat((stake * odds).toFixed(2)) : 0;
-            if (won) currentUser.balance = parseFloat((currentUser.balance + payout).toFixed(2));
+            if (parseFloat(currentUser.balance) < stake) {
+                openDepositNoticeModal();
+                return;
+            }
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
             localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
             updateBalancesUI();
-            showNotFoundCard(won ? `Won ${payout.toFixed(2)} LKR on ${selection}` : `Settled ${selection} (${odds}x)`);
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+            showNotFoundCard(`Sports slip (${selection} @ ${odds})`);
         }
 
-        // ==================== AVIATOR ENGINE ====================
+        // ==================== AVIATOR GAME ENGINE ====================
         function openAviatorGame() {
-            if (!currentUser) { navigateTo('register'); return; }
+            if (!currentUser) {
+                navigateTo('register');
+                return;
+            }
             stopCrashEngine();
             stopPlinkoTimers();
             stopAofAuto();
-            updateBalancesUI();
-            showScreenDirect('aviator');
-            window.scrollTo({ top: 0, behavior: 'instant' });
 
-            document.getElementById('aviator-dropdown-menu').classList.add('hidden');
-            document.getElementById('aviator-splash-spribe').classList.remove('hidden');
-            document.getElementById('aviator-splash-connection').classList.add('hidden');
-            document.getElementById('aviator-active-ui').classList.add('hidden');
+            const loader = document.getElementById('page-loader');
+            loader.classList.remove('loader-hidden');
 
             setTimeout(() => {
-                if (document.getElementById('screen-aviator').classList.contains('hidden')) return;
-                document.getElementById('aviator-splash-spribe').classList.add('hidden');
-                document.getElementById('aviator-splash-connection').classList.remove('hidden');
+                showScreenDirect('aviator');
+                document.getElementById('aviator-splash-spribe').classList.remove('hidden');
+                document.getElementById('aviator-splash-connection').classList.add('hidden');
+                document.getElementById('aviator-active-ui').classList.add('hidden');
+                document.getElementById('aviator-dropdown-menu').classList.add('hidden');
+                updateBalancesUI();
+                loader.classList.add('loader-hidden');
 
                 setTimeout(() => {
                     if (document.getElementById('screen-aviator').classList.contains('hidden')) return;
-                    document.getElementById('aviator-splash-connection').classList.add('hidden');
-                    document.getElementById('aviator-active-ui').classList.remove('hidden');
-                    startAviatorFlightRound();
-                }, 900);
-            }, 1300);
+                    document.getElementById('aviator-splash-spribe').classList.add('hidden');
+                    document.getElementById('aviator-splash-connection').classList.remove('hidden');
+
+                    setTimeout(() => {
+                        if (document.getElementById('screen-aviator').classList.contains('hidden')) return;
+                        document.getElementById('aviator-splash-connection').classList.add('hidden');
+                        document.getElementById('aviator-active-ui').classList.remove('hidden');
+                        document.getElementById('aviator-menu-userid').innerText = currentUser.id.replace(/\D/g, '') || '1904701235';
+                        startAviatorRound();
+                    }, 900);
+                }, 1300);
+            }, 200);
         }
 
         function exitAviatorToHome() {
-            clearInterval(avFlightTimer);
-            clearInterval(avWaitTimer);
+            stopAviatorLoops();
             document.getElementById('aviator-dropdown-menu').classList.add('hidden');
             navigateTo('app');
+        }
+
+        function stopAviatorLoops() {
+            clearInterval(avFlightTimer);
+            clearInterval(avWaitTimer);
         }
 
         function toggleAviatorMenu() {
             document.getElementById('aviator-dropdown-menu').classList.toggle('hidden');
         }
 
-        function setAvMode(slot, mode) {
-            const betBtn = document.getElementById(`av-mode-bet-${slot}`);
-            const autoBtn = document.getElementById(`av-mode-auto-${slot}`);
+        function stepAvAmt(box, delta) {
+            const inp = document.getElementById('av-amt-' + box);
+            const next = Math.max(20, (parseFloat(inp.value) || 20) + delta);
+            inp.value = next.toFixed(2);
+            syncAviatorButtonLabels(box);
+        }
+
+        function setAvAmt(box, val) {
+            document.getElementById('av-amt-' + box).value = Number(val).toFixed(2);
+            syncAviatorButtonLabels(box);
+        }
+
+        function setAvMode(box, mode) {
+            const betTab = document.getElementById(`av-mode-bet-${box}`);
+            const autoTab = document.getElementById(`av-mode-auto-${box}`);
             if (mode === 'bet') {
-                betBtn.className = 'bg-[#2c2f36] text-white px-5 py-1 rounded-full';
-                autoBtn.className = 'text-gray-400 px-5 py-1 rounded-full';
+                betTab.className = 'bg-[#2c2f36] text-white px-5 py-1 rounded-full';
+                autoTab.className = 'text-gray-400 px-5 py-1 rounded-full';
             } else {
-                autoBtn.className = 'bg-[#2c2f36] text-white px-5 py-1 rounded-full';
-                betBtn.className = 'text-gray-400 px-5 py-1 rounded-full';
+                autoTab.className = 'bg-[#2c2f36] text-white px-5 py-1 rounded-full';
+                betTab.className = 'text-gray-400 px-5 py-1 rounded-full';
             }
         }
 
-        function stepAvAmt(slot, delta) {
-            const inp = document.getElementById(`av-amt-${slot}`);
-            let val = parseFloat(inp.value) || 20;
-            val = Math.max(20, val + delta);
-            inp.value = val.toFixed(2);
-            syncAvBtnLabel(slot);
-        }
-
-        function setAvAmt(slot, val) {
-            document.getElementById(`av-amt-${slot}`).value = parseFloat(val).toFixed(2);
-            syncAvBtnLabel(slot);
-        }
-
-        function syncAvBtnLabel(slot) {
-            if (avBets[slot]) return;
-            const val = parseFloat(document.getElementById(`av-amt-${slot}`).value) || 20;
-            document.getElementById(`av-btn-sub-${slot}`).innerText = `${val.toFixed(2)} LKR`;
-        }
-
-        function handleAviatorAction(slot) {
-            if (!currentUser) return;
-            const currentBet = avBets[slot];
-
-            if (!currentBet) {
-                const amt = parseFloat(document.getElementById(`av-amt-${slot}`).value) || 20;
-                if (amt < 20) { showNotFoundCard('Minimum bet is 20.00 LKR'); return; }
-                if (currentUser.balance < amt) { showNotFoundCard('Insufficient balance'); return; }
-
-                currentUser.balance = parseFloat((currentUser.balance - amt).toFixed(2));
-                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
-
-                avBets[slot] = { amt: amt, cashedOut: false, winAmt: 0, cashMult: 0 };
-                renderAvSlotState(slot);
-                return;
-            }
-
-            if (avPhase === 'flying' && !currentBet.cashedOut) {
-                const cashMult = parseFloat(avMult.toFixed(2));
-                const winAmt = parseFloat((currentBet.amt * cashMult).toFixed(2));
-                currentBet.cashedOut = true;
-                currentBet.winAmt = winAmt;
-                currentBet.cashMult = cashMult;
-
-                currentUser.balance = parseFloat((currentUser.balance + winAmt).toFixed(2));
-                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
-
-                const winEl = document.getElementById('av-total-win-lkr');
-                const curWin = parseFloat(winEl.innerText.replace(/,/g, '')) || 307792.06;
-                winEl.innerText = (curWin + winAmt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-                saveAvHistoryRecord(currentBet.amt, cashMult, winAmt, true);
-                renderAvSlotState(slot);
-            }
-        }
-
-        function renderAvSlotState(slot) {
-            const btn = document.getElementById(`av-btn-${slot}`);
-            const sub = document.getElementById(`av-btn-sub-${slot}`);
-            const bet = avBets[slot];
-            const amtInputVal = parseFloat(document.getElementById(`av-amt-${slot}`).value) || 20;
+        function syncAviatorButtonLabels(box) {
+            const amt = Math.max(20, parseFloat(document.getElementById('av-amt-' + box).value) || 20);
+            const bet = avBets[box];
+            const btn = document.getElementById('av-btn-' + box);
+            const sub = document.getElementById('av-btn-sub-' + box);
 
             if (!bet) {
                 btn.className = 'w-full h-24 aviator-green-btn border-2 border-[#4ade80]/50 rounded-2xl shadow-lg flex flex-col items-center justify-center text-white transition active:scale-[0.98]';
-                btn.querySelector('span').innerText = 'Bet';
-                sub.innerText = `${amtInputVal.toFixed(2)} LKR`;
-                return;
-            }
-
-            if (avPhase === 'flying' && !bet.cashedOut) {
-                const liveWin = (bet.amt * avMult).toFixed(2);
-                btn.className = 'w-full h-24 bg-amber-500 hover:bg-amber-600 border-2 border-amber-200 rounded-2xl shadow-lg flex flex-col items-center justify-center text-slate-950 transition active:scale-[0.98]';
-                btn.querySelector('span').innerText = 'Cash Out';
-                sub.innerText = `${liveWin} LKR`;
-            } else if (bet.cashedOut) {
-                btn.className = 'w-full h-24 bg-[#24262c] border border-emerald-500/40 rounded-2xl flex flex-col items-center justify-center text-emerald-400';
-                btn.querySelector('span').innerText = `Cashed ${bet.cashMult}x`;
-                sub.innerText = `+${bet.winAmt.toFixed(2)} LKR`;
+                btn.firstElementChild.innerText = 'Bet';
+                sub.innerText = amt.toFixed(2) + ' LKR';
+            } else if (bet.status === 'queued') {
+                btn.className = 'w-full h-24 bg-[#dc2626] hover:bg-[#b91c1c] border-2 border-red-300/50 rounded-2xl shadow-lg flex flex-col items-center justify-center text-white transition active:scale-[0.98]';
+                btn.firstElementChild.innerText = 'Cancel';
+                sub.innerText = 'Waiting for next round';
+            } else if (bet.status === 'active' && avPhase === 'flying') {
+                const winNow = (bet.amount * avMult).toFixed(2);
+                btn.className = 'w-full h-24 bg-[#f59e0b] hover:bg-[#d97706] border-2 border-amber-200 rounded-2xl shadow-lg flex flex-col items-center justify-center text-slate-950 transition active:scale-[0.98]';
+                btn.firstElementChild.innerText = 'CASH OUT';
+                sub.innerText = winNow + ' LKR';
             } else {
-                btn.className = 'w-full h-24 bg-[#24262c] border border-white/10 rounded-2xl flex flex-col items-center justify-center text-gray-400';
-                btn.querySelector('span').innerText = 'Bet Placed';
-                sub.innerText = `${bet.amt.toFixed(2)} LKR`;
+                btn.className = 'w-full h-24 bg-[#262930] border border-white/15 rounded-2xl flex flex-col items-center justify-center text-gray-300';
+                btn.firstElementChild.innerText = bet.status === 'cashed' ? 'Cashed Out' : 'Bet';
+                sub.innerText = amt.toFixed(2) + ' LKR';
             }
         }
 
-        function startAviatorFlightRound() {
-            clearInterval(avFlightTimer);
-            clearInterval(avWaitTimer);
+        function handleAviatorAction(box) {
+            if (!currentUser) return;
+            const amt = parseFloat(document.getElementById('av-amt-' + box).value) || 20;
+            if (amt < 20) {
+                showNotFoundCard('Minimum Aviator bet is 20.00 LKR');
+                return;
+            }
+
+            const currentBet = avBets[box];
+
+            if (currentBet && currentBet.status === 'active' && avPhase === 'flying') {
+                const payout = parseFloat((currentBet.amount * avMult).toFixed(2));
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+                currentBet.status = 'cashed';
+                currentBet.cashMult = avMult;
+                currentBet.payout = payout;
+                recordAviatorHistory(currentBet.amount, avMult, payout, true);
+                syncAviatorButtonLabels(box);
+                return;
+            }
+
+            if (currentBet && currentBet.status === 'queued') {
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + currentBet.amount).toFixed(2));
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+                avBets[box] = null;
+                syncAviatorButtonLabels(box);
+                return;
+            }
+
+            if (parseFloat(currentUser.balance) < amt) {
+                openDepositNoticeModal();
+                return;
+            }
+
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - amt).toFixed(2));
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+            updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+            if (avPhase === 'waiting') {
+                avBets[box] = { amount: amt, status: 'active' };
+            } else {
+                avBets[box] = { amount: amt, status: 'queued' };
+            }
+            syncAviatorButtonLabels(box);
+        }
+
+        function startAviatorRound() {
+            stopAviatorLoops();
+            avPhase = 'waiting';
+            let waitSec = 4;
+
+            document.getElementById('av-waiting-box').classList.remove('hidden');
+            document.getElementById('av-flewaway-box').classList.add('hidden');
+            document.getElementById('av-countdown').innerText = waitSec + 's';
+
+            [1, 2].forEach(b => {
+                if (avBets[b] && avBets[b].status === 'queued') {
+                    avBets[b].status = 'active';
+                }
+                syncAviatorButtonLabels(b);
+            });
+
+            avWaitTimer = setInterval(() => {
+                waitSec--;
+                document.getElementById('av-countdown').innerText = Math.max(0, waitSec) + 's';
+                if (waitSec <= 0) {
+                    clearInterval(avWaitTimer);
+                    beginAviatorFlight();
+                }
+            }, 1000);
+        }
+
+        function beginAviatorFlight() {
             avPhase = 'flying';
             avMult = 1.00;
-
             const r = Math.random();
             if (r < 0.35) avCrashAt = parseFloat((1.05 + Math.random() * 0.45).toFixed(2));
-            else if (r < 0.78) avCrashAt = parseFloat((1.50 + Math.random() * 2.20).toFixed(2));
-            else avCrashAt = parseFloat((3.80 + Math.random() * 6.50).toFixed(2));
+            else if (r < 0.78) avCrashAt = parseFloat((1.50 + Math.random() * 1.90).toFixed(2));
+            else avCrashAt = parseFloat((3.50 + Math.random() * 6.50).toFixed(2));
 
             document.getElementById('av-waiting-box').classList.add('hidden');
             document.getElementById('av-flewaway-box').classList.add('hidden');
-            document.getElementById('av-flight-box').classList.remove('hidden');
+            document.getElementById('av-mult-display').innerText = '1.00x';
 
-            [1, 2].forEach(s => renderAvSlotState(s));
+            const onlineEl = document.getElementById('av-online-count');
+            const jitter = Math.floor(1820 + Math.random() * 140);
+            onlineEl.innerText = jitter.toLocaleString();
 
             avFlightTimer = setInterval(() => {
                 avMult = parseFloat((avMult + 0.02 + (avMult * 0.008)).toFixed(2));
                 document.getElementById('av-mult-display').innerText = avMult.toFixed(2) + 'x';
 
-                const progress = Math.min(1, (avMult - 1) / 4);
-                const planeX = 18 + progress * 64;
-                const planeY = 78 - progress * 54;
-                document.getElementById('av-plane').style.left = planeX + '%';
-                document.getElementById('av-plane').style.top = planeY + '%';
+                const progress = Math.min(1, (avMult - 1) / 3.5);
+                const planeX = 16 + progress * 66;
+                const planeY = 78 - progress * 56;
+                const planeEl = document.getElementById('av-plane');
+                planeEl.style.left = planeX + '%';
+                planeEl.style.top = planeY + '%';
 
-                const svgX = Math.round((planeX / 100) * 400);
-                const svgY = Math.round((planeY / 100) * 260);
-                const ctrlX = Math.round(svgX * 0.55);
-                const ctrlY = 255;
-                document.getElementById('av-curve-line').setAttribute('d', `M 0 260 Q ${ctrlX} ${ctrlY} ${svgX} ${svgY}`);
-                document.getElementById('av-curve-area').setAttribute('d', `M 0 260 Q ${ctrlX} ${ctrlY} ${svgX} ${svgY} L ${svgX} 260 Z`);
+                const tipX = Math.round((planeX / 100) * 400);
+                const tipY = Math.round((planeY / 100) * 260);
+                const ctrlX = Math.round(tipX * 0.55);
+                document.getElementById('av-curve-line').setAttribute('d', `M 0 260 Q ${ctrlX} 255 ${tipX} ${tipY}`);
+                document.getElementById('av-curve-area').setAttribute('d', `M 0 260 Q ${ctrlX} 255 ${tipX} ${tipY} L ${tipX} 260 Z`);
 
-                [1, 2].forEach(s => {
-                    if (avBets[s] && !avBets[s].cashedOut) renderAvSlotState(s);
-                });
+                [1, 2].forEach(b => syncAviatorButtonLabels(b));
 
                 if (avMult >= avCrashAt) {
                     clearInterval(avFlightTimer);
-                    triggerAviatorFlewAway(avCrashAt.toFixed(2));
+                    aviatorFlewAway();
                 }
-            }, 90);
+            }, 85);
         }
 
-        function triggerAviatorFlewAway(finalMultStr) {
+        function aviatorFlewAway() {
             avPhase = 'flewaway';
-            document.getElementById('av-flew-mult').innerText = finalMultStr + 'x';
             document.getElementById('av-flewaway-box').classList.remove('hidden');
+            document.getElementById('av-flew-mult').innerText = avCrashAt.toFixed(2) + 'x';
 
-            const chipsRow = document.getElementById('aviator-history-chips');
-            const chip = document.createElement('span');
-            const valNum = parseFloat(finalMultStr);
-            chip.className = valNum >= 2
-                ? 'px-2.5 py-0.5 rounded-full bg-purple-900/60 text-purple-300 shrink-0'
-                : 'px-2.5 py-0.5 rounded-full bg-blue-900/60 text-blue-300 shrink-0';
-            chip.innerText = finalMultStr + 'x';
-            chipsRow.prepend(chip);
+            const chips = document.getElementById('aviator-history-chips');
+            const span = document.createElement('span');
+            const colorCls = avCrashAt >= 2 ? 'bg-purple-900/60 text-purple-200' : 'bg-blue-900/60 text-blue-300';
+            span.className = `px-2.5 py-0.5 rounded-full ${colorCls} shrink-0`;
+            span.innerText = avCrashAt.toFixed(2) + 'x';
+            chips.prepend(span);
 
-            [1, 2].forEach(s => {
-                if (avBets[s] && !avBets[s].cashedOut) {
-                    saveAvHistoryRecord(avBets[s].amt, parseFloat(finalMultStr), 0, false);
+            [1, 2].forEach(b => {
+                if (avBets[b] && avBets[b].status === 'active') {
+                    recordAviatorHistory(avBets[b].amount, avCrashAt, 0, false);
+                    avBets[b] = null;
                 }
+                syncAviatorButtonLabels(b);
             });
 
             setTimeout(() => {
-                if (document.getElementById('screen-aviator').classList.contains('hidden')) return;
-                document.getElementById('av-flewaway-box').classList.add('hidden');
-                document.getElementById('av-waiting-box').classList.remove('hidden');
-                avPhase = 'waiting';
-
-                let sec = 4;
-                document.getElementById('av-countdown').innerText = sec + 's';
-
-                avBets = { 1: null, 2: null };
-                [1, 2].forEach(s => renderAvSlotState(s));
-
-                avWaitTimer = setInterval(() => {
-                    sec--;
-                    if (sec > 0) {
-                        document.getElementById('av-countdown').innerText = sec + 's';
-                    } else {
-                        clearInterval(avWaitTimer);
-                        startAviatorFlightRound();
-                    }
-                }, 1000);
-            }, 1400);
+                if (!document.getElementById('screen-aviator').classList.contains('hidden')) {
+                    startAviatorRound();
+                }
+            }, 2000);
         }
 
-        function saveAvHistoryRecord(stake, mult, winAmt, won) {
+        function recordAviatorHistory(amount, mult, payout, won) {
             myAviatorHistory.unshift({
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                stake: stake.toFixed(2),
+                amount: amount.toFixed(2),
                 mult: mult.toFixed(2) + 'x',
-                win: won ? '+' + winAmt.toFixed(2) : '0.00',
+                payout: payout.toFixed(2),
                 won
             });
-            myAviatorHistory = myAviatorHistory.slice(0, 25);
+            myAviatorHistory = myAviatorHistory.slice(0, 30);
             localStorage.setItem('fxbet_my_aviator_history', JSON.stringify(myAviatorHistory));
         }
 
         function openAviatorHistoryModal() {
             const body = document.getElementById('av-history-body');
             if (!myAviatorHistory.length) {
-                body.innerHTML = '<p class="text-gray-400 text-center py-6">No bets placed yet.</p>';
+                body.innerHTML = '<p class="text-gray-400 text-center py-6">No Aviator bets recorded yet.</p>';
             } else {
                 body.innerHTML = myAviatorHistory.map(item => `
-                    <div class="bg-[#121316] p-3 rounded-lg flex justify-between items-center border border-white/10">
+                    <div class="bg-[#25272d] rounded-lg p-3 flex justify-between items-center border border-white/10">
                         <div>
-                            <span class="font-bold text-white">Stake: ${item.stake} LKR</span>
-                            <span class="block text-[10px] text-gray-400">${item.time} • Cash/Crash: ${item.mult}</span>
+                            <span class="font-bold text-white block">Bet: ${item.amount} LKR @ ${item.mult}</span>
+                            <span class="text-[10px] text-gray-400">${item.time}</span>
                         </div>
-                        <span class="font-extrabold ${item.won ? 'text-[#22c55e]' : 'text-red-400'}">${item.won ? item.win + ' LKR' : 'Lost'}</span>
+                        <span class="font-extrabold ${item.won ? 'text-[#22c55e]' : 'text-red-400'}">
+                            ${item.won ? '+' + item.payout + ' LKR' : 'Flew Away'}
+                        </span>
                     </div>
                 `).join('');
             }
             document.getElementById('aviator-history-modal').classList.remove('hidden');
         }
 
-        // ==================== FULL-SCREEN MINI GAMES ENGINE ====================
+        // ==================== MINI GAMES & FULL CRASH ENGINE ====================
+        const MINI_GAME_META = {
+            'Crash': { badge: 'bg-cyan-400', subtitle: 'Multiplier Flight & Instant Cashout' },
+            'Pinko': { badge: 'bg-amber-400', subtitle: 'BGaming Plinko Drop' },
+            'Car Resing': { badge: 'bg-amber-400', subtitle: '3-Lane Highway Multiplier Sprint' },
+            'Bano Run': { badge: 'bg-yellow-400', subtitle: 'High-Speed Dash & Multiplier Climb' },
+            'Apple': { badge: 'bg-red-500', subtitle: 'Apple Of Fortune • 8 Rows x 5 Cols' },
+            'SMGames': { badge: 'bg-sky-400', subtitle: 'FXGames Triple Reel Spin' },
+            'Under Or Over 7': { badge: 'bg-amber-400', subtitle: 'Dual Dice • Over 7 / Equal 7 / Under 7' },
+            'Sky Game': { badge: 'bg-cyan-300', subtitle: 'Cloud Climb Multiplier' }
+        };
+
         function openMiniGame(gameName) {
-            if (!currentUser) { navigateTo('register'); return; }
+            if (!currentUser) {
+                navigateTo('register');
+                return;
+            }
+            stopAviatorLoops();
             stopCrashEngine();
             stopPlinkoTimers();
             stopAofAuto();
-            activeMiniGame = gameName;
-            miniGameBusy = false;
+
+            activeMiniGame = MINI_GAME_META[gameName] ? gameName : 'Crash';
+            const meta = MINI_GAME_META[activeMiniGame];
+
+            document.getElementById('minigame-title').innerText = activeMiniGame === 'Apple' ? 'Apple Of Fortune' : activeMiniGame;
+            document.getElementById('minigame-badge').className = `w-2 h-2 rounded-full ${meta.badge}`;
+            document.getElementById('minigame-result-banner').innerText = meta.subtitle;
             updateBalancesUI();
 
-            const standardBody = document.getElementById('minigame-standard-body');
-            standardBody.className = 'flex-1 p-3 flex flex-col justify-between w-full space-y-3';
-
-            document.getElementById('minigame-title').innerText = gameName === 'Pinko' ? 'Plinko' : (gameName === 'SMGames' ? 'FXGames' : gameName);
-            document.getElementById('minigame-result-banner').innerText = 'Ready to play';
-
-            ['Crash', 'Pinko', 'Car Resing', 'Bano Run', 'Apple', 'SMGames', 'Under Or Over 7', 'Sky Game'].forEach(g => {
-                const arena = document.getElementById('game-arena-' + g);
+            Object.keys(MINI_GAME_META).forEach(name => {
+                const arena = document.getElementById('game-arena-' + name);
                 if (arena) arena.classList.add('hidden');
             });
-            const activeArena = document.getElementById('game-arena-' + gameName);
+            const activeArena = document.getElementById('game-arena-' + activeMiniGame);
             if (activeArena) activeArena.classList.remove('hidden');
 
-            const genericControls = document.getElementById('minigame-generic-controls');
+            const isCrash = activeMiniGame === 'Crash';
+            const isPlinko = activeMiniGame === 'Pinko';
+            const isApple = activeMiniGame === 'Apple';
+            const isU7 = activeMiniGame === 'Under Or Over 7';
 
-            if (gameName === 'Crash') {
-                genericControls.classList.add('hidden');
-                initCrashArena();
-            } else if (gameName === 'Pinko') {
-                genericControls.classList.add('hidden');
-                initPlinkoBgamingArena();
-            } else if (gameName === 'Apple') {
-                genericControls.classList.add('hidden');
-                initAppleOfFortuneArena();
-            } else if (gameName === 'Under Or Over 7') {
-                genericControls.classList.add('hidden');
-                initUnderOver7Arena();
-            } else {
-                genericControls.classList.remove('hidden');
+            document.getElementById('minigame-generic-controls').classList.toggle('hidden', isCrash || isPlinko || isApple || isU7);
+
+            const playBtn = document.getElementById('minigame-play-btn');
+            if (playBtn) {
+                if (activeMiniGame === 'Car Resing') playBtn.innerText = 'TURBO RACE';
+                else if (activeMiniGame === 'Bano Run') playBtn.innerText = 'START DASH';
+                else if (activeMiniGame === 'SMGames') playBtn.innerText = 'SPIN REELS';
+                else if (activeMiniGame === 'Sky Game') playBtn.innerText = 'LAUNCH SKY';
+                else playBtn.innerText = 'Play Round';
             }
 
             showScreenDirect('minigame');
-            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            if (isCrash) {
+                startCrashEngine();
+            } else if (isPlinko) {
+                startPlinkoSplashThenBoard();
+            } else if (isApple) {
+                initAppleOfFortuneBoard();
+            } else if (isU7) {
+                initUnderOver7Board();
+            }
         }
 
         function exitMiniGameToHome() {
@@ -3818,775 +3891,61 @@
             navigateTo('app');
         }
 
-        // ==================== UNDER OR OVER 7 ENGINE ====================
-        const U7_PIP_LAYOUTS = {
-            1: [0,0,0, 0,1,0, 0,0,0],
-            2: [1,0,0, 0,0,0, 0,0,1],
-            3: [1,0,0, 0,1,0, 0,0,1],
-            4: [1,0,1, 0,0,0, 1,0,1],
-            5: [1,0,1, 0,1,0, 1,0,1],
-            6: [1,0,1, 1,0,1, 1,0,1]
-        };
-
-        function initUnderOver7Arena() {
-            u7Choice = null;
-            u7Stake = 200;
-            u7PresetIndex = 1;
-            u7Die1 = 4;
-            u7Die2 = 1;
-            u7Rolling = false;
-            renderU7Dice(1, u7Die1);
-            renderU7Dice(2, u7Die2);
-            updateU7ChoiceUI();
-            updateU7StakeUI();
-            document.getElementById('u7-header-status').innerText = 'Select your odds';
-            document.getElementById('u7-roll-sum-badge').innerText = 'Sum: —';
-            document.getElementById('u7-result-text').innerText = 'Pick Over 7, Equal 7 or Under 7';
-        }
-
-        function renderU7Dice(dieNum, value) {
-            const container = document.querySelector(`#u7-die-${dieNum} > div`);
-            if (!container) return;
-            const layout = U7_PIP_LAYOUTS[value] || U7_PIP_LAYOUTS[1];
-            const isRedPip = value === 1 || value === 4;
-            container.innerHTML = layout.map(hasPip => {
-                if (!hasPip) return `<span class="w-3 h-3"></span>`;
-                const colorClass = isRedPip ? 'bg-rose-600' : 'bg-slate-900';
-                return `<span class="w-3 h-3 rounded-full ${colorClass} shadow-inner block"></span>`;
-            }).join('');
-        }
-
-        function selectU7Choice(choice) {
-            if (u7Rolling) return;
-            u7Choice = choice;
-            updateU7ChoiceUI();
-            const labels = {
-                over: 'Over 7 (Odds x 2.3)',
-                equal: 'Equal 7 (Odds x 5.8)',
-                under: 'Under 7 (Odds x 2.3)'
-            };
-            document.getElementById('u7-header-status').innerText = labels[choice] || 'Select your odds';
-        }
-
-        function updateU7ChoiceUI() {
-            ['over', 'equal', 'under'].forEach(key => {
-                const btn = document.getElementById(`u7-choice-${key}`);
-                const radio = document.getElementById(`u7-radio-${key}`);
-                const selected = u7Choice === key;
-                if (btn) {
-                    btn.className = selected
-                        ? 'bg-[#363d52] border-2 border-amber-400 rounded-xl p-2 flex flex-col items-center justify-center transition shadow-md'
-                        : 'bg-[#2a2f3d] hover:bg-[#323849] border-2 border-white/15 rounded-xl p-2 flex flex-col items-center justify-center transition';
-                }
-                if (radio) {
-                    radio.innerHTML = selected
-                        ? `<span class="w-2 h-2 rounded-full bg-amber-400 block"></span>`
-                        : '';
-                }
-            });
-        }
-
-        function applyU7Modifier(mod) {
-            if (u7Rolling) return;
-            const maxAllowed = Math.max(20, Math.floor(currentUser ? parseFloat(currentUser.balance) : 10000));
-            if (mod === 'MIN') u7Stake = 20;
-            else if (mod === 'X2') u7Stake = Math.min(maxAllowed, u7Stake * 2);
-            else if (mod === 'X/2') u7Stake = Math.max(20, Math.floor(u7Stake / 2));
-            else if (mod === 'MAX') u7Stake = Math.min(maxAllowed, 50000);
-            updateU7StakeUI();
-        }
-
-        function cycleU7PresetStake() {
-            if (u7Rolling) return;
-            u7PresetIndex = (u7PresetIndex + 1) % U7_PRESET_STAKES.length;
-            u7Stake = U7_PRESET_STAKES[u7PresetIndex];
-            updateU7StakeUI();
-        }
-
-        function updateU7StakeUI() {
-            const label = document.getElementById('u7-stake-label');
-            if (label) label.innerText = `${u7Stake.toLocaleString('en-US')} LKR`;
-        }
-
-        function resetUnderOver7Round() {
-            if (u7Rolling) return;
-            u7Choice = null;
-            u7Die1 = 4;
-            u7Die2 = 1;
-            renderU7Dice(1, u7Die1);
-            renderU7Dice(2, u7Die2);
-            updateU7ChoiceUI();
-            document.getElementById('u7-header-status').innerText = 'Select your odds';
-            document.getElementById('u7-roll-sum-badge').innerText = 'Sum: —';
-            document.getElementById('u7-result-text').innerText = 'Pick Over 7, Equal 7 or Under 7';
-        }
-
-        function playUnderOver7Round() {
-            if (u7Rolling || !currentUser) return;
-            if (!u7Choice) {
-                document.getElementById('u7-header-status').innerText = 'Please select Over 7, Equal 7 or Under 7!';
-                return;
-            }
-            if (u7Stake < 20) {
-                showNotFoundCard('Minimum stake is 20 LKR');
-                return;
-            }
-            if (parseFloat(currentUser.balance) < u7Stake) {
-                showNotFoundCard('Insufficient balance');
-                return;
-            }
-
-            u7Rolling = true;
-            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - u7Stake).toFixed(2));
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
-
-            const die1El = document.getElementById('u7-die-1');
-            const die2El = document.getElementById('u7-die-2');
-            die1El.classList.add('dice-rolling');
-            die2El.classList.add('dice-rolling');
-            document.getElementById('u7-header-status').innerText = 'Rolling dice...';
-
-            let ticks = 0;
-            const rollInterval = setInterval(() => {
-                ticks++;
-                const f1 = Math.floor(Math.random() * 6) + 1;
-                const f2 = Math.floor(Math.random() * 6) + 1;
-                renderU7Dice(1, f1);
-                renderU7Dice(2, f2);
-                document.getElementById('u7-roll-sum-badge').innerText = `Sum: ${f1 + f2}`;
-
-                if (ticks >= 10) {
-                    clearInterval(rollInterval);
-                    die1El.classList.remove('dice-rolling');
-                    die2El.classList.remove('dice-rolling');
-
-                    u7Die1 = Math.floor(Math.random() * 6) + 1;
-                    u7Die2 = Math.floor(Math.random() * 6) + 1;
-                    renderU7Dice(1, u7Die1);
-                    renderU7Dice(2, u7Die2);
-
-                    const sum = u7Die1 + u7Die2;
-                    const outcome = sum > 7 ? 'over' : (sum < 7 ? 'under' : 'equal');
-                    const won = outcome === u7Choice;
-                    const mult = U7_ODDS[u7Choice];
-
-                    document.getElementById('u7-roll-sum-badge').innerText = `Sum: ${sum} (${outcome.toUpperCase()})`;
-
-                    if (won) {
-                        const payout = parseFloat((u7Stake * mult).toFixed(2));
-                        currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
-                        document.getElementById('u7-header-status').innerText = `WIN +${payout.toFixed(2)} LKR (x${mult})!`;
-                        document.getElementById('u7-result-text').innerText = `Rolled ${u7Die1}+${u7Die2}=${sum} • Won ${payout.toFixed(2)} LKR!`;
-                    } else {
-                        document.getElementById('u7-header-status').innerText = `Rolled ${sum} (${outcome.toUpperCase()}) — Try Again`;
-                        document.getElementById('u7-result-text').innerText = `Rolled ${u7Die1}+${u7Die2}=${sum} • Lost ${u7Stake} LKR`;
-                    }
-
-                    u7Rolling = false;
-                }
-            }, 85);
-        }
-
-        // ==================== APPLE OF FORTUNE (8x5 WOOD BOARD) ENGINE ====================
-        function toggleAofSound() {
-            aofSoundOn = !aofSoundOn;
-            const icon = document.getElementById('aof-sound-icon');
-            if (icon) {
-                icon.className = aofSoundOn ? 'fas fa-volume-up' : 'fas fa-volume-mute';
-            }
-        }
-
-        function toggleAofStakePopover() {
-            if (aofActive) return;
-            const pop = document.getElementById('aof-stake-popover');
-            if (pop) pop.classList.toggle('hidden');
-        }
-
-        function selectAofStake(amt) {
-            if (aofActive) return;
-            aofStake = amt;
-            document.getElementById('aof-stake-label').innerText = `${amt.toLocaleString('en-US')} LKR`;
-            document.getElementById('aof-stake-popover').classList.add('hidden');
-        }
-
-        function toggleAofAutoMode() {
-            if (aofActive) return;
-            aofAutoEnabled = !aofAutoEnabled;
-            const btn = document.getElementById('aof-auto-btn');
-            if (btn) {
-                btn.className = aofAutoEnabled
-                    ? 'col-span-7 py-2.5 rounded-lg bg-gradient-to-b from-amber-400 via-amber-500 to-amber-700 border-2 border-yellow-200 text-slate-950 text-xs sm:text-sm font-black uppercase tracking-wider shadow-md transition active:scale-95'
-                    : 'col-span-7 py-2.5 rounded-lg bg-gradient-to-b from-purple-500 via-purple-600 to-purple-800 hover:from-purple-400 hover:to-purple-700 border-2 border-slate-700 text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-md transition active:scale-95';
-            }
-            document.getElementById('aof-top-banner-text').innerText = aofAutoEnabled
-                ? 'Auto mode ON — Press Play to auto-climb'
-                : 'Please place your bet';
-        }
-
-        function stopAofAuto() {
-            aofAutoEnabled = false;
-            clearTimeout(aofAutoTimer);
-            aofAutoTimer = null;
-            const btn = document.getElementById('aof-auto-btn');
-            if (btn) {
-                btn.className = 'col-span-7 py-2.5 rounded-lg bg-gradient-to-b from-purple-500 via-purple-600 to-purple-800 hover:from-purple-400 hover:to-purple-700 border-2 border-slate-700 text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-md transition active:scale-95';
-            }
-        }
-
-        function initAppleOfFortuneArena() {
-            aofActive = false;
-            aofCurrentRow = 0;
-            aofPickedCols = [];
-            aofRowBoards = [];
-            stopAofAuto();
-            document.getElementById('aof-stake-popover').classList.add('hidden');
-            document.getElementById('aof-stake-label').innerText = `${aofStake.toLocaleString('en-US')} LKR`;
-            document.getElementById('aof-top-banner-text').innerText = 'Please place your bet';
-            document.getElementById('aof-round-status-badge').innerText = 'Row 1 / 8';
-            setAofMainButtonMode('play');
-            renderAofGrid();
-        }
-
-        function setAofMainButtonMode(mode) {
-            const icon = document.getElementById('aof-main-play-icon');
-            const label = document.getElementById('aof-main-play-label');
-            if (!icon || !label) return;
-            if (mode === 'take') {
-                icon.className = 'fas fa-coins text-lg text-yellow-200 drop-shadow';
-                label.innerText = 'TAKE';
-                label.classList.remove('hidden');
-            } else {
-                icon.className = 'fas fa-play text-2xl ml-1 drop-shadow';
-                label.classList.add('hidden');
-            }
-        }
-
-        function generateAofRowPattern(rowIndex) {
-            const applesCount = rowIndex < 4 ? 4 : (rowIndex < 7 ? 3 : 2);
-            const indices = [0, 1, 2, 3, 4];
-            for (let i = indices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [indices[i], indices[j]] = [indices[j], indices[i]];
-            }
-            const appleSet = new Set(indices.slice(0, applesCount));
-            return [0, 1, 2, 3, 4].map(c => appleSet.has(c) ? 'apple' : 'core');
-        }
-
-        function renderAofGrid() {
-            const container = document.getElementById('aof-grid-rows');
-            if (!container) return;
-
-            const rowsHtml = [];
-            for (let r = AOF_ROW_MULTS.length - 1; r >= 0; r--) {
-                const multVal = AOF_ROW_MULTS[r].toFixed(2);
-                const isCurrentRow = aofActive && aofCurrentRow === r;
-                const isCompletedRow = aofActive && r < aofCurrentRow;
-                const pickedCol = aofPickedCols[r];
-                const rowPattern = aofRowBoards[r];
-
-                let tilesHtml = '';
-                for (let c = 0; c < AOF_COLS; c++) {
-                    let tileContent = '';
-                    let tileExtraClass = 'aof-wood-tile cursor-pointer hover:brightness-110 active:scale-95';
-
-                    if (rowPattern && (isCompletedRow || isCurrentRow || !aofActive)) {
-                        const isPicked = pickedCol === c;
-                        if (isCompletedRow && isPicked) {
-                            tileExtraClass = 'bg-emerald-900/90 border border-emerald-400';
-                            tileContent = `<span class="text-base sm:text-lg leading-none">🍎</span>`;
-                        } else if (!aofActive && rowPattern.length > 0 && aofPickedCols.length > 0) {
-                            const cellType = rowPattern[c];
-                            tileExtraClass = cellType === 'apple'
-                                ? 'bg-red-950/80 border border-red-400/40'
-                                : 'bg-stone-800/90 border border-stone-500/40';
-                            tileContent = cellType === 'apple'
-                                ? `<span class="text-sm sm:text-base opacity-90 leading-none">🍎</span>`
-                                : `<span class="text-xs sm:text-sm opacity-75 leading-none">🦴</span>`;
-                        } else if (isCurrentRow) {
-                            tileExtraClass = 'aof-wood-tile ring-1 ring-amber-300/75 cursor-pointer hover:brightness-110 active:scale-95';
-                        } else {
-                            tileExtraClass = 'aof-wood-tile opacity-75';
-                        }
-                    }
-
-                    const disabledAttr = (!aofActive || !isCurrentRow) ? 'disabled' : '';
-                    tilesHtml += `
-                        <button type="button" ${disabledAttr} onclick="handleAofTileClick(${r}, ${c})"
-                            class="h-8 sm:h-9 rounded-[5px] flex items-center justify-center transition ${tileExtraClass}">
-                            ${tileContent}
-                        </button>
-                    `;
-                }
-
-                const multBoxClass = isCurrentRow
-                    ? 'aof-stone-mult-active text-slate-950'
-                    : 'aof-stone-mult text-slate-100';
-
-                rowsHtml.push(`
-                    <div class="grid grid-cols-12 gap-1 items-center">
-                        <div class="col-span-9 grid grid-cols-5 gap-1">
-                            ${tilesHtml}
-                        </div>
-                        <div class="col-span-3 h-8 sm:h-9 rounded-[5px] ${multBoxClass} flex items-center justify-center text-[11px] sm:text-xs font-black tracking-tight shadow-inner">
-                            ${multVal}
-                        </div>
-                    </div>
-                `);
-            }
-
-            container.innerHTML = rowsHtml.join('');
-        }
-
-        function handleAofMainButton() {
-            if (!currentUser) return;
-            document.getElementById('aof-stake-popover').classList.add('hidden');
-
-            if (aofActive && aofCurrentRow > 0) {
-                takeAofWinnings();
-                return;
-            }
-
-            if (aofActive) return;
-
-            if (parseFloat(currentUser.balance) < aofStake) {
-                showNotFoundCard('Insufficient balance');
-                return;
-            }
-
-            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - aofStake).toFixed(2));
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
-
-            aofActive = true;
-            aofCurrentRow = 0;
-            aofPickedCols = [];
-            aofRowBoards = [];
-            for (let i = 0; i < AOF_ROW_MULTS.length; i++) {
-                aofRowBoards.push(generateAofRowPattern(i));
-            }
-
-            setAofMainButtonMode('play');
-            document.getElementById('aof-top-banner-text').innerText = `Row 1: Pick a tile (x${AOF_ROW_MULTS[0].toFixed(2)})`;
-            document.getElementById('aof-round-status-badge').innerText = `Row 1 / 8 • x${AOF_ROW_MULTS[0].toFixed(2)}`;
-            renderAofGrid();
-
-            if (aofAutoEnabled) {
-                scheduleAofAutoStep();
-            }
-        }
-
-        function scheduleAofAutoStep() {
-            clearTimeout(aofAutoTimer);
-            if (!aofActive || !aofAutoEnabled) return;
-            aofAutoTimer = setTimeout(() => {
-                if (!aofActive || !aofAutoEnabled) return;
-                const randomCol = Math.floor(Math.random() * AOF_COLS);
-                handleAofTileClick(aofCurrentRow, randomCol);
-            }, 520);
-        }
-
-        function handleAofTileClick(rowIdx, colIdx) {
-            if (!aofActive || rowIdx !== aofCurrentRow || !currentUser) return;
-
-            const pattern = aofRowBoards[rowIdx];
-            const cellResult = pattern[colIdx];
-            aofPickedCols[rowIdx] = colIdx;
-
-            if (cellResult === 'apple') {
-                const currentMult = AOF_ROW_MULTS[rowIdx];
-                const potentialWin = parseFloat((aofStake * currentMult).toFixed(2));
-
-                if (rowIdx === AOF_ROW_MULTS.length - 1) {
-                    currentUser.balance = parseFloat((parseFloat(currentUser.balance) + potentialWin).toFixed(2));
-                    localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                    updateBalancesUI();
-                    aofActive = false;
-                    setAofMainButtonMode('play');
-                    document.getElementById('aof-top-banner-text').innerText = `JACKPOT! Won ${potentialWin.toFixed(2)} LKR (x${currentMult.toFixed(2)})`;
-                    document.getElementById('aof-round-status-badge').innerText = 'Top Reached!';
-                    renderAofGrid();
-                    return;
-                }
-
-                aofCurrentRow = rowIdx + 1;
-                const nextMult = AOF_ROW_MULTS[aofCurrentRow];
-                setAofMainButtonMode('take');
-                document.getElementById('aof-top-banner-text').innerText = `Win ${potentialWin.toFixed(2)} LKR or climb x${nextMult.toFixed(2)}`;
-                document.getElementById('aof-round-status-badge').innerText = `Row ${aofCurrentRow + 1} / 8 • x${nextMult.toFixed(2)}`;
-                renderAofGrid();
-
-                if (aofAutoEnabled) {
-                    if (aofCurrentRow >= 3) {
-                        takeAofWinnings();
-                    } else {
-                        scheduleAofAutoStep();
-                    }
-                }
-            } else {
-                clearTimeout(aofAutoTimer);
-                aofActive = false;
-                setAofMainButtonMode('play');
-                document.getElementById('aof-top-banner-text').innerText = `Rotten core on Row ${rowIdx + 1}! Lost ${aofStake} LKR`;
-                document.getElementById('aof-round-status-badge').innerText = `Ended Row ${rowIdx + 1}`;
-                renderAofGrid();
-            }
-        }
-
-        function takeAofWinnings() {
-            if (!aofActive || aofCurrentRow === 0 || !currentUser) return;
-            clearTimeout(aofAutoTimer);
-            const achievedMult = AOF_ROW_MULTS[aofCurrentRow - 1];
-            const payout = parseFloat((aofStake * achievedMult).toFixed(2));
-
-            currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
-
-            aofActive = false;
-            setAofMainButtonMode('play');
-            document.getElementById('aof-top-banner-text').innerText = `Collected ${payout.toFixed(2)} LKR (x${achievedMult.toFixed(2)})!`;
-            document.getElementById('aof-round-status-badge').innerText = `Collected x${achievedMult.toFixed(2)}`;
-            renderAofGrid();
-        }
-
-        // ==================== PLINKO (BGAMING) ENGINE ====================
-        const PLINKO_MULT_TABLES = {
-            8: {
-                Low:    [5.6, 2.1, 1.1, 1, 0.5, 1, 1.1, 2.1, 5.6],
-                Normal: [13, 3, 1.3, 0.7, 0.4, 0.7, 1.3, 3, 13],
-                High:   [29, 4, 1.5, 0.3, 0.2, 0.3, 1.5, 4, 29]
-            }
-        };
-
-        function getPlinkoMultipliers() {
-            const base = PLINKO_MULT_TABLES[8][plinkoRisk] || PLINKO_MULT_TABLES[8].Normal;
-            if (plinkoLines === 8) return base;
-            const scale = 1 + ((plinkoLines - 8) * 0.08);
-            return base.map((v, idx) => {
-                const isEdge = idx === 0 || idx === base.length - 1;
-                const val = isEdge ? parseFloat((v * scale).toFixed(1)) : v;
-                return val;
-            });
-        }
-
-        function getPlinkoBucketColor(mult, idx, total) {
-            if (mult >= 10) return 'bg-gradient-to-b from-red-500 to-rose-700 text-white border-red-300/60';
-            if (mult >= 3) return 'bg-gradient-to-b from-orange-500 to-amber-600 text-white border-amber-300/60';
-            if (mult >= 1) return 'bg-gradient-to-b from-amber-400 to-yellow-500 text-slate-950 border-yellow-200/70';
-            return 'bg-gradient-to-b from-yellow-300 to-amber-400 text-slate-950 border-yellow-100/70';
-        }
-
-        function stopPlinkoTimers() {
-            clearTimeout(plinkoSplashTimer);
-            clearInterval(plinkoAutoTimer);
-            plinkoSplashTimer = null;
-            plinkoAutoTimer = null;
-        }
-
-        function initPlinkoBgamingArena() {
-            stopPlinkoTimers();
-            plinkoBetMode = 'Manual';
-            updatePlinkoBetModeUI();
-            updatePlinkoRiskUI();
-            updatePlinkoBetDisplay();
-            buildPlinkoLinesList();
-            buildPlinkoPegsAndBuckets();
-
-            const splash = document.getElementById('plinko-splash-screen');
-            const board = document.getElementById('plinko-active-board');
-            const bar = document.getElementById('plinko-splash-bar');
-
-            splash.classList.remove('hidden');
-            board.classList.add('hidden');
-            if (bar) bar.style.width = '25%';
-
-            setTimeout(() => { if (bar) bar.style.width = '75%'; }, 350);
-
-            plinkoSplashTimer = setTimeout(() => {
-                if (document.getElementById('screen-minigame').classList.contains('hidden')) return;
-                splash.classList.add('hidden');
-                board.classList.remove('hidden');
-                buildPlinkoPegsAndBuckets();
-            }, 950);
-        }
-
-        function buildPlinkoLinesList() {
-            const listEl = document.getElementById('plinko-lines-list');
-            if (!listEl) return;
-            const linesArr = [16, 15, 14, 13, 12, 11, 10, 9, 8];
-            listEl.innerHTML = linesArr.map(n => {
-                const active = n === plinkoLines;
-                return `<button type="button" onclick="selectPlinkoLines(${n})" class="leading-tight px-1 rounded transition ${active ? 'text-white font-black scale-110 bg-white/15' : 'text-sky-200/70 hover:text-white'}">${n}</button>`;
-            }).join('');
-        }
-
-        function selectPlinkoLines(n) {
-            plinkoLines = n;
-            buildPlinkoLinesList();
-            buildPlinkoPegsAndBuckets();
-        }
-
-        function setPlinkoRisk(risk) {
-            plinkoRisk = risk;
-            updatePlinkoRiskUI();
-            buildPlinkoPegsAndBuckets();
-        }
-
-        function updatePlinkoRiskUI() {
-            ['High', 'Normal', 'Low'].forEach(r => {
-                const btn = document.getElementById(`plinko-risk-${r}`);
-                if (!btn) return;
-                if (r === plinkoRisk) {
-                    btn.className = 'w-full px-2 py-1 rounded-md flex items-center space-x-1.5 bg-purple-950/80 text-white shadow-inner transition';
-                } else {
-                    btn.className = 'w-full px-2 py-1 rounded-md flex items-center space-x-1.5 text-purple-200 hover:bg-white/10 transition';
-                }
-            });
-        }
-
-        function setPlinkoBetMode(mode) {
-            plinkoBetMode = mode;
-            updatePlinkoBetModeUI();
-            if (mode === 'Manual') {
-                clearInterval(plinkoAutoTimer);
-                plinkoAutoTimer = null;
-                document.getElementById('plinko-play-label').innerText = 'PLAY';
-            }
-        }
-
-        function updatePlinkoBetModeUI() {
-            ['Manual', 'Auto'].forEach(m => {
-                const btn = document.getElementById(`plinko-mode-${m}`);
-                if (!btn) return;
-                if (m === plinkoBetMode) {
-                    btn.className = 'w-full px-2 py-1.5 rounded-md flex items-center space-x-1.5 bg-purple-950/80 text-white shadow-inner transition';
-                } else {
-                    btn.className = 'w-full px-2 py-1.5 rounded-md flex items-center space-x-1.5 text-purple-200 hover:bg-white/10 transition';
-                }
-            });
-        }
-
-        function setPlinkoBetAmount(val) {
-            plinkoBetAmount = Math.max(20, parseFloat(val) || 20);
-            updatePlinkoBetDisplay();
-        }
-
-        function stepPlinkoBetAmount(delta) {
-            plinkoBetAmount = Math.max(20, plinkoBetAmount + delta);
-            updatePlinkoBetDisplay();
-        }
-
-        function setPlinkoMaxBet() {
-            const maxBal = Math.max(20, Math.floor(currentUser ? parseFloat(currentUser.balance) : 10000));
-            plinkoBetAmount = Math.min(10000, maxBal);
-            updatePlinkoBetDisplay();
-        }
-
-        function updatePlinkoBetDisplay() {
-            const el = document.getElementById('plinko-bet-display');
-            if (el) el.innerText = `${plinkoBetAmount.toFixed(2)} LKR`;
-        }
-
-        function togglePlinkoSound() {
-            plinkoSoundOn = !plinkoSoundOn;
-            const icon = document.getElementById('plinko-sound-icon');
-            if (icon) {
-                icon.className = plinkoSoundOn ? 'fas fa-volume-up' : 'fas fa-volume-mute';
-            }
-        }
-
-        function buildPlinkoPegsAndBuckets() {
-            const pegContainer = document.getElementById('plinko-peg-container');
-            const bucketsRow = document.getElementById('plinko-buckets-row');
-            if (!pegContainer || !bucketsRow) return;
-
-            pegContainer.querySelectorAll('.plinko-peg').forEach(p => p.remove());
-
-            const rows = Math.min(10, Math.max(7, plinkoLines));
-            const width = pegContainer.clientWidth || 300;
-            const height = pegContainer.clientHeight || 280;
-
-            for (let r = 0; r < rows; r++) {
-                const pegsInRow = 3 + r;
-                const yPct = ((r + 0.7) / rows) * 92;
-                const spreadWidth = Math.min(width - 24, (pegsInRow - 1) * 28);
-                const startX = (width - spreadWidth) / 2;
-
-                for (let c = 0; c < pegsInRow; c++) {
-                    const x = pegsInRow === 1 ? width / 2 : startX + (c / (pegsInRow - 1)) * spreadWidth;
-                    const peg = document.createElement('div');
-                    peg.className = 'plinko-peg w-2 h-2 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.85)] absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none';
-                    peg.style.left = `${x}px`;
-                    peg.style.top = `${yPct}%`;
-                    pegContainer.appendChild(peg);
-                }
-            }
-
-            const mults = getPlinkoMultipliers();
-            bucketsRow.style.gridTemplateColumns = `repeat(${mults.length}, minmax(0, 1fr))`;
-            bucketsRow.innerHTML = mults.map((m, idx) => {
-                const cls = getPlinkoBucketColor(m, idx, mults.length);
-                return `<div id="plinko-bucket-${idx}" class="py-1.5 rounded-md border text-[10px] font-black text-center shadow transition-transform ${cls}">${m}</div>`;
-            }).join('');
-        }
-
-        function handlePlinkoPlayClick() {
-            if (!currentUser) return;
-            if (plinkoBetMode === 'Auto') {
-                if (plinkoAutoTimer) {
-                    clearInterval(plinkoAutoTimer);
-                    plinkoAutoTimer = null;
-                    document.getElementById('plinko-play-label').innerText = 'PLAY';
-                    return;
-                }
-                document.getElementById('plinko-play-label').innerText = 'STOP';
-                dropSinglePlinkoBall();
-                plinkoAutoTimer = setInterval(() => {
-                    if (document.getElementById('screen-minigame').classList.contains('hidden')) {
-                        clearInterval(plinkoAutoTimer);
-                        plinkoAutoTimer = null;
-                        return;
-                    }
-                    dropSinglePlinkoBall();
-                }, 950);
-                return;
-            }
-            dropSinglePlinkoBall();
-        }
-
-        function dropSinglePlinkoBall() {
-            if (!currentUser) return;
-            const stake = plinkoBetAmount;
-            if (stake < 20) { showNotFoundCard('Minimum bet is 20.00 LKR'); return; }
-            if (parseFloat(currentUser.balance) < stake) {
-                if (plinkoAutoTimer) {
-                    clearInterval(plinkoAutoTimer);
-                    plinkoAutoTimer = null;
-                    document.getElementById('plinko-play-label').innerText = 'PLAY';
-                }
-                showNotFoundCard('Insufficient balance');
-                return;
-            }
-
-            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
-
-            const pegContainer = document.getElementById('plinko-peg-container');
-            const mults = getPlinkoMultipliers();
-            const bucketCount = mults.length;
-
-            let rightSteps = 0;
-            const steps = bucketCount - 1;
-            const path = [];
-            for (let i = 0; i < steps; i++) {
-                const goRight = Math.random() < 0.5;
-                if (goRight) rightSteps++;
-                path.push(goRight ? 1 : -1);
-            }
-            const targetBucketIdx = Math.min(bucketCount - 1, Math.max(0, rightSteps));
-
-            const ball = document.createElement('div');
-            ball.className = 'w-3.5 h-3.5 rounded-full bg-gradient-to-br from-pink-400 via-pink-500 to-rose-600 border border-white shadow-[0_0_10px_rgba(244,114,182,0.95)] absolute -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none transition-all duration-150';
-            const width = pegContainer.clientWidth || 300;
-            let curX = width / 2;
-            let curY = 8;
-            ball.style.left = `${curX}px`;
-            ball.style.top = `${curY}px`;
-            pegContainer.appendChild(ball);
-
-            let stepIdx = 0;
-            const dropStepMs = 95;
-            const stepTimer = setInterval(() => {
-                stepIdx++;
-                if (stepIdx <= steps) {
-                    const dir = path[stepIdx - 1];
-                    const horizStep = (width * 0.42) / steps;
-                    curX = Math.min(width - 14, Math.max(14, curX + dir * horizStep));
-                    curY = 8 + (stepIdx / steps) * ((pegContainer.clientHeight || 280) - 18);
-                    ball.style.left = `${curX}px`;
-                    ball.style.top = `${curY}px`;
-                } else {
-                    clearInterval(stepTimer);
-                    ball.remove();
-
-                    const mult = mults[targetBucketIdx];
-                    const payout = parseFloat((stake * mult).toFixed(2));
-                    currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
-                    localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                    updateBalancesUI();
-
-                    const bucketEl = document.getElementById(`plinko-bucket-${targetBucketIdx}`);
-                    if (bucketEl) {
-                        bucketEl.classList.add('scale-110', 'ring-2', 'ring-white');
-                        setTimeout(() => bucketEl.classList.remove('scale-110', 'ring-2', 'ring-white'), 350);
-                    }
-
-                    const winPill = document.getElementById('plinko-last-win-pill');
-                    if (winPill) {
-                        winPill.innerText = `• Last: ${payout.toFixed(2)} LKR (${mult}x)`;
-                    }
-                }
-            }, dropStepMs);
-        }
-
-        // ==================== CRASH ENGINE ====================
-        function stopCrashEngine() {
-            clearInterval(crashEngineTimer);
-            crashEngineTimer = null;
-        }
-
-        function initCrashArena() {
+        // ==================== FULL CRASH ENGINE ====================
+        function startCrashEngine() {
             stopCrashEngine();
             crashExtraSlotVisible = false;
             document.getElementById('crash-bet-panel-3').classList.add('hidden');
             document.getElementById('crash-add-bet-btn').classList.remove('hidden');
 
-            crashSlots = {
-                1: { queuedAmt: null, activeAmt: null, cashed: false, auto: false },
-                2: { queuedAmt: null, activeAmt: null, cashed: false, auto: false },
-                3: { queuedAmt: null, activeAmt: null, cashed: false, auto: false }
-            };
-            [1, 2, 3].forEach(s => {
-                document.getElementById(`crash-auto-btn-${s}`).className = 'flex-1 bg-[#243754] hover:bg-[#2d4569] border border-white/10 rounded-md py-2 px-1 text-[10px] font-black uppercase leading-tight text-center text-slate-200 transition';
-                document.getElementById(`crash-auto-btn-${s}`).innerHTML = 'ENABLE<br>AUTOPLAY';
-                renderCrashSlotUI(s);
+            [1, 2, 3].forEach(slot => {
+                crashSlots[slot] = { queuedAmt: null, activeAmt: null, cashed: false, auto: false };
+                const autoBtn = document.getElementById('crash-auto-btn-' + slot);
+                if (autoBtn) {
+                    autoBtn.className = 'flex-1 bg-[#243754] hover:bg-[#2d4569] border border-white/10 rounded-md py-2 px-1 text-[10px] font-black uppercase leading-tight text-center text-slate-200 transition';
+                    autoBtn.innerHTML = 'ENABLE<br>AUTOPLAY';
+                }
+                updateCrashSlotButtonUI(slot);
             });
 
-            seedCrashLiveTable();
-            startCrashRingLoadPhase();
+            seedCrashLiveBetsTable();
+            runCrashInitialRingLoader();
         }
 
-        function startCrashRingLoadPhase() {
-            stopCrashEngine();
+        function stopCrashEngine() {
+            clearInterval(crashEngineTimer);
+            crashEngineTimer = null;
+        }
+
+        function runCrashInitialRingLoader() {
             crashPhase = 'loading';
             crashLoadPct = 0;
-
             document.getElementById('crash-ring-loader').classList.remove('hidden');
             document.getElementById('crash-flight-stage').classList.add('hidden');
 
             const circumference = 289.03;
-            const ringEl = document.getElementById('crash-ring-progress');
-            const pctEl = document.getElementById('crash-ring-pct');
+            const circle = document.getElementById('crash-ring-progress');
+            const pctText = document.getElementById('crash-ring-pct');
 
-            ringEl.setAttribute('stroke-dashoffset', circumference.toFixed(2));
-            pctEl.innerText = '0%';
+            circle.setAttribute('stroke-dashoffset', circumference.toFixed(2));
+            pctText.innerText = '0%';
 
             crashEngineTimer = setInterval(() => {
-                crashLoadPct += 6;
+                crashLoadPct += 5;
                 const clamped = Math.min(100, crashLoadPct);
                 const offset = circumference * (1 - clamped / 100);
-                ringEl.setAttribute('stroke-dashoffset', offset.toFixed(2));
-                pctEl.innerText = `${clamped}%`;
+                circle.setAttribute('stroke-dashoffset', offset.toFixed(2));
+                pctText.innerText = clamped + '%';
 
-                if (crashLoadPct >= 100) {
-                    stopCrashEngine();
-                    startCrashCountdownPhase();
+                if (clamped >= 100) {
+                    clearInterval(crashEngineTimer);
+                    setTimeout(() => {
+                        if (!document.getElementById('screen-minigame').classList.contains('hidden') && activeMiniGame === 'Crash') {
+                            startCrashCountdownPhase();
+                        }
+                    }, 220);
                 }
-            }, 65);
+            }, 45);
         }
 
         function startCrashCountdownPhase() {
@@ -4603,22 +3962,28 @@
 
             const cdArc = document.getElementById('crash-cd-arc');
             const cdNum = document.getElementById('crash-cd-num');
-            const cdCirc = 144.51;
-            cdNum.innerText = String(crashCountdownSec);
+            const fullLen = 144.51;
+            cdNum.innerText = crashCountdownSec;
             cdArc.setAttribute('stroke-dashoffset', '0');
 
-            [1, 2, 3].forEach(s => renderCrashSlotUI(s));
+            [1, 2, 3].forEach(slot => {
+                if (crashSlots[slot].auto && !crashSlots[slot].queuedAmt && !crashSlots[slot].activeAmt) {
+                    placeCrashBetForSlot(slot, true);
+                }
+                updateCrashSlotButtonUI(slot);
+            });
 
             crashEngineTimer = setInterval(() => {
                 crashCountdownSec--;
-                if (crashCountdownSec > 0) {
-                    cdNum.innerText = String(crashCountdownSec);
-                    cdArc.setAttribute('stroke-dashoffset', (cdCirc * (1 - crashCountdownSec / 6)).toFixed(2));
-                } else {
-                    stopCrashEngine();
+                const rem = Math.max(0, crashCountdownSec);
+                cdNum.innerText = rem;
+                cdArc.setAttribute('stroke-dashoffset', (fullLen * (1 - rem / 6)).toFixed(2));
+
+                if (crashCountdownSec <= 0) {
+                    clearInterval(crashEngineTimer);
                     startCrashFlightPhase();
                 }
-            }, 850);
+            }, 900);
         }
 
         function startCrashFlightPhase() {
@@ -4627,273 +3992,253 @@
             crashMult = 1.00;
 
             const roll = Math.random();
-            if (roll < 0.32) crashCrashPoint = parseFloat((1.02 + Math.random() * 0.45).toFixed(2));
-            else if (roll < 0.76) crashCrashPoint = parseFloat((1.50 + Math.random() * 2.10).toFixed(2));
-            else crashCrashPoint = parseFloat((3.70 + Math.random() * 6.00).toFixed(2));
+            if (roll < 0.28) crashCrashPoint = parseFloat((1.02 + Math.random() * 0.45).toFixed(2));
+            else if (roll < 0.75) crashCrashPoint = parseFloat((1.50 + Math.random() * 2.10).toFixed(2));
+            else crashCrashPoint = parseFloat((3.60 + Math.random() * 6.80).toFixed(2));
 
             document.getElementById('crash-countdown-ring').classList.add('hidden');
+            document.getElementById('crash-end-banner').classList.add('hidden');
             document.getElementById('crash-live-mult-wrap').classList.remove('hidden');
             document.getElementById('crash-plane-sprite').classList.remove('hidden');
-            document.getElementById('crash-end-banner').classList.add('hidden');
+            document.getElementById('crash-live-mult').innerText = '1.00x';
 
-            [1, 2, 3].forEach(s => {
-                const slot = crashSlots[s];
-                if (slot.queuedAmt && slot.queuedAmt > 0) {
-                    slot.activeAmt = slot.queuedAmt;
-                    slot.queuedAmt = null;
-                    slot.cashed = false;
-                } else if (slot.auto && !slot.activeAmt) {
-                    const stakeVal = parseFloat(document.getElementById(`crash-amt-${s}`).value) || 200;
-                    if (currentUser && parseFloat(currentUser.balance) >= stakeVal && stakeVal >= 20) {
-                        currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stakeVal).toFixed(2));
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
-                        slot.activeAmt = stakeVal;
-                        slot.cashed = false;
-                    }
+            [1, 2, 3].forEach(slot => {
+                if (crashSlots[slot].queuedAmt !== null) {
+                    crashSlots[slot].activeAmt = crashSlots[slot].queuedAmt;
+                    crashSlots[slot].queuedAmt = null;
+                    crashSlots[slot].cashed = false;
                 }
-                renderCrashSlotUI(s);
+                updateCrashSlotButtonUI(slot);
             });
-
-            const multEl = document.getElementById('crash-live-mult');
-            const planeEl = document.getElementById('crash-plane-sprite');
-            multEl.innerText = '1.00x';
 
             crashEngineTimer = setInterval(() => {
-                crashMult = parseFloat((crashMult + 0.02 + crashMult * 0.009).toFixed(2));
-                multEl.innerText = `${crashMult.toFixed(2)}x`;
+                crashMult = parseFloat((crashMult + 0.02 + (crashMult * 0.008)).toFixed(2));
+                document.getElementById('crash-live-mult').innerText = crashMult.toFixed(2) + 'x';
 
-                const p = Math.min(1, (crashMult - 1) / 3.5);
-                planeEl.style.left = `${14 + p * 66}%`;
-                planeEl.style.top = `${72 - p * 46}%`;
+                const progress = Math.min(1, (crashMult - 1) / 3.2);
+                const planeX = 14 + progress * 72;
+                const planeY = 74 - progress * 54;
+                const planeEl = document.getElementById('crash-plane-sprite');
+                planeEl.style.left = planeX + '%';
+                planeEl.style.top = planeY + '%';
 
-                [1, 2, 3].forEach(s => {
-                    if (crashSlots[s].activeAmt && !crashSlots[s].cashed) {
-                        renderCrashSlotUI(s);
-                    }
-                });
+                [1, 2, 3].forEach(slot => updateCrashSlotButtonUI(slot));
 
                 if (crashMult >= crashCrashPoint) {
-                    stopCrashEngine();
-                    triggerCrashEndedPhase(crashCrashPoint.toFixed(2));
+                    clearInterval(crashEngineTimer);
+                    finishCrashFlightRound();
                 }
-            }, 90);
+            }, 85);
         }
 
-        function triggerCrashEndedPhase(finalMultStr) {
+        function finishCrashFlightRound() {
             crashPhase = 'ended';
-            document.getElementById('crash-plane-sprite').classList.add('hidden');
-            document.getElementById('crash-end-mult').innerText = `${finalMultStr}x`;
+            document.getElementById('crash-end-mult').innerText = crashCrashPoint.toFixed(2) + 'x';
             document.getElementById('crash-end-banner').classList.remove('hidden');
 
-            [1, 2, 3].forEach(s => {
-                const slot = crashSlots[s];
-                if (slot.activeAmt && !slot.cashed) {
-                    recordCrashHistory(slot.activeAmt, parseFloat(finalMultStr), 0, false);
+            [1, 2, 3].forEach(slot => {
+                const st = crashSlots[slot];
+                if (st.activeAmt !== null && !st.cashed) {
+                    recordCrashPersonalHistory(st.activeAmt, crashCrashPoint, 0, false);
                 }
-                slot.activeAmt = null;
-                slot.cashed = false;
-                renderCrashSlotUI(s);
+                st.activeAmt = null;
+                st.cashed = false;
+                updateCrashSlotButtonUI(slot);
             });
 
+            seedCrashLiveBetsTable();
+
             setTimeout(() => {
-                if (document.getElementById('screen-minigame').classList.contains('hidden') || activeMiniGame !== 'Crash') return;
-                startCrashCountdownPhase();
-            }, 1450);
+                if (!document.getElementById('screen-minigame').classList.contains('hidden') && activeMiniGame === 'Crash') {
+                    startCrashCountdownPhase();
+                }
+            }, 1900);
         }
 
         function setCrashStake(slot, val) {
-            const inp = document.getElementById(`crash-amt-${slot}`);
+            const inp = document.getElementById('crash-amt-' + slot);
             if (inp) inp.value = val;
+            updateCrashSlotButtonUI(slot);
         }
 
         function clearCrashStake(slot) {
-            const inp = document.getElementById(`crash-amt-${slot}`);
+            const inp = document.getElementById('crash-amt-' + slot);
             if (inp) inp.value = '';
+            updateCrashSlotButtonUI(slot);
         }
 
         function resetCrashCard(slot) {
-            const slotObj = crashSlots[slot];
-            if (slotObj.queuedAmt && currentUser) {
-                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + slotObj.queuedAmt).toFixed(2));
+            const st = crashSlots[slot];
+            if (st.queuedAmt !== null && currentUser) {
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + st.queuedAmt).toFixed(2));
                 localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
                 updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
             }
-            slotObj.queuedAmt = null;
-            slotObj.activeAmt = null;
-            slotObj.cashed = false;
-            slotObj.auto = false;
-            const autoBtn = document.getElementById(`crash-auto-btn-${slot}`);
+            st.queuedAmt = null;
+            st.activeAmt = null;
+            st.cashed = false;
+            st.auto = false;
+            const autoBtn = document.getElementById('crash-auto-btn-' + slot);
             if (autoBtn) {
                 autoBtn.className = 'flex-1 bg-[#243754] hover:bg-[#2d4569] border border-white/10 rounded-md py-2 px-1 text-[10px] font-black uppercase leading-tight text-center text-slate-200 transition';
                 autoBtn.innerHTML = 'ENABLE<br>AUTOPLAY';
             }
-            document.getElementById(`crash-amt-${slot}`).value = '200';
-            renderCrashSlotUI(slot);
+            document.getElementById('crash-amt-' + slot).value = '200';
+            updateCrashSlotButtonUI(slot);
         }
 
         function toggleExtraCrashBetSlot() {
-            if (crashExtraSlotVisible) return;
-            crashExtraSlotVisible = true;
-            document.getElementById('crash-bet-panel-3').classList.remove('hidden');
-            document.getElementById('crash-add-bet-btn').classList.add('hidden');
+            crashExtraSlotVisible = !crashExtraSlotVisible;
+            document.getElementById('crash-bet-panel-3').classList.toggle('hidden', !crashExtraSlotVisible);
+            document.getElementById('crash-add-bet-btn').classList.toggle('hidden', crashExtraSlotVisible);
         }
 
         function toggleCrashAuto(slot) {
-            const slotObj = crashSlots[slot];
-            slotObj.auto = !slotObj.auto;
-            const btn = document.getElementById(`crash-auto-btn-${slot}`);
-            if (slotObj.auto) {
-                btn.className = 'flex-1 bg-amber-500 text-slate-950 border border-amber-200 rounded-md py-2 px-1 text-[10px] font-black uppercase leading-tight text-center transition';
-                btn.innerHTML = 'AUTOPLAY<br>ACTIVE';
+            crashSlots[slot].auto = !crashSlots[slot].auto;
+            const btn = document.getElementById('crash-auto-btn-' + slot);
+            if (crashSlots[slot].auto) {
+                btn.className = 'flex-1 bg-amber-600/35 border border-amber-400 rounded-md py-2 px-1 text-[10px] font-black uppercase leading-tight text-center text-amber-200 transition';
+                btn.innerHTML = 'AUTOPLAY<br>ON';
+                if (crashPhase === 'countdown' && !crashSlots[slot].queuedAmt && !crashSlots[slot].activeAmt) {
+                    placeCrashBetForSlot(slot, true);
+                }
             } else {
                 btn.className = 'flex-1 bg-[#243754] hover:bg-[#2d4569] border border-white/10 rounded-md py-2 px-1 text-[10px] font-black uppercase leading-tight text-center text-slate-200 transition';
                 btn.innerHTML = 'ENABLE<br>AUTOPLAY';
             }
         }
 
-        function handleCrashSlotClick(slot) {
-            if (!currentUser) return;
-            const slotObj = crashSlots[slot];
-
-            if (crashPhase === 'flying' && slotObj.activeAmt && !slotObj.cashed) {
-                const odds = parseFloat(crashMult.toFixed(2));
-                const winAmt = parseFloat((slotObj.activeAmt * odds).toFixed(2));
-                slotObj.cashed = true;
-
-                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + winAmt).toFixed(2));
-                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
-
-                crashTotalWinsSum = parseFloat((crashTotalWinsSum + winAmt).toFixed(2));
-                updateCrashStatsBar();
-                recordCrashHistory(slotObj.activeAmt, odds, winAmt, true);
-                renderCrashSlotUI(slot);
-                return;
+        function placeCrashBetForSlot(slot, silent = false) {
+            if (!currentUser) return false;
+            const stake = parseFloat(document.getElementById('crash-amt-' + slot).value);
+            if (isNaN(stake) || stake < 20) {
+                if (!silent) showNotFoundCard('Minimum Crash stake is 20 LKR');
+                return false;
+            }
+            if (parseFloat(currentUser.balance) < stake) {
+                if (!silent) openDepositNoticeModal();
+                return false;
             }
 
-            if (slotObj.queuedAmt) {
-                const refund = slotObj.queuedAmt;
-                slotObj.queuedAmt = null;
-                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + refund).toFixed(2));
-                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
-                renderCrashSlotUI(slot);
-                return;
-            }
-
-            if (slotObj.activeAmt && !slotObj.cashed) return;
-
-            const amt = parseFloat(document.getElementById(`crash-amt-${slot}`).value);
-            if (isNaN(amt) || amt < 20) {
-                showNotFoundCard('Minimum bet is 20 LKR');
-                return;
-            }
-            if (parseFloat(currentUser.balance) < amt) {
-                showNotFoundCard('Insufficient balance');
-                return;
-            }
-
-            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - amt).toFixed(2));
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
             localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
             updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
 
-            slotObj.queuedAmt = amt;
-            crashBetsCountNum++;
-            crashTotalBetsSum = parseFloat((crashTotalBetsSum + amt).toFixed(2));
-            updateCrashStatsBar();
-            prependCrashLiveBetRow(currentUser.id.slice(-6), amt, null, null);
-            renderCrashSlotUI(slot);
+            crashSlots[slot].queuedAmt = stake;
+            crashSlots[slot].cashed = false;
+            updateCrashSlotButtonUI(slot);
+            return true;
         }
 
-        function renderCrashSlotUI(slot) {
-            const btn = document.getElementById(`crash-action-btn-${slot}`);
-            const sub = document.getElementById(`crash-action-sub-${slot}`);
-            const slotObj = crashSlots[slot];
+        function handleCrashSlotClick(slot) {
+            if (!currentUser) return;
+            const st = crashSlots[slot];
+
+            if (crashPhase === 'flying' && st.activeAmt !== null && !st.cashed) {
+                const payout = parseFloat((st.activeAmt * crashMult).toFixed(2));
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+                st.cashed = true;
+                crashTotalWinsSum = parseFloat((crashTotalWinsSum + payout).toFixed(2));
+                recordCrashPersonalHistory(st.activeAmt, crashMult, payout, true);
+                updateCrashLiveStatsHeader();
+                updateCrashSlotButtonUI(slot);
+                return;
+            }
+
+            if (st.queuedAmt !== null) {
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + st.queuedAmt).toFixed(2));
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+                st.queuedAmt = null;
+                updateCrashSlotButtonUI(slot);
+                return;
+            }
+
+            if (st.activeAmt !== null) return;
+            placeCrashBetForSlot(slot, false);
+        }
+
+        function updateCrashSlotButtonUI(slot) {
+            const btn = document.getElementById('crash-action-btn-' + slot);
+            const sub = document.getElementById('crash-action-sub-' + slot);
             if (!btn || !sub) return;
+            const st = crashSlots[slot];
 
-            const titleSpan = btn.querySelector('span:first-child');
-
-            if (crashPhase === 'flying' && slotObj.activeAmt && !slotObj.cashed) {
-                const estWin = (slotObj.activeAmt * crashMult).toFixed(2);
-                btn.className = 'flex-1 min-h-[3.5rem] rounded-md bg-gradient-to-b from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black uppercase tracking-wide shadow-md flex flex-col items-center justify-center px-1 transition active:scale-[0.98]';
-                titleSpan.innerText = 'CASH OUT';
-                sub.className = 'text-[10px] font-black text-slate-900 mt-0.5';
-                sub.innerText = `${estWin} LKR`;
+            if (crashPhase === 'flying' && st.activeAmt !== null && !st.cashed) {
+                const liveWin = (st.activeAmt * crashMult).toFixed(2);
+                btn.className = 'flex-1 min-h-[3.5rem] rounded-md bg-gradient-to-b from-[#22c55e] to-[#15803d] hover:from-[#4ade80] hover:to-[#16a34a] text-white font-black uppercase tracking-wide shadow-md flex flex-col items-center justify-center px-1 transition active:scale-[0.98]';
+                btn.firstElementChild.innerText = 'TAKE';
+                sub.innerText = liveWin + ' LKR';
                 return;
             }
 
-            if (slotObj.queuedAmt) {
-                btn.className = 'flex-1 min-h-[3.5rem] rounded-md bg-gradient-to-b from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-black uppercase tracking-wide shadow-md flex flex-col items-center justify-center px-1 transition active:scale-[0.98]';
-                titleSpan.innerText = 'CANCEL BET';
-                sub.className = 'text-[10px] font-bold text-rose-100 mt-0.5';
-                sub.innerText = `${slotObj.queuedAmt.toFixed(0)} LKR queued`;
-                return;
-            }
-
-            if (slotObj.cashed) {
-                btn.className = 'flex-1 min-h-[3.5rem] rounded-md bg-emerald-700/80 border border-emerald-400/40 text-emerald-100 font-black uppercase tracking-wide flex flex-col items-center justify-center px-1';
-                titleSpan.innerText = 'CASHED OUT';
-                sub.className = 'text-[10px] font-bold text-emerald-200 mt-0.5';
-                sub.innerText = `at ${crashMult.toFixed(2)}x`;
+            if (st.queuedAmt !== null) {
+                btn.className = 'flex-1 min-h-[3.5rem] rounded-md bg-gradient-to-b from-[#dc2626] to-[#991b1b] hover:from-[#ef4444] hover:to-[#b91c1c] text-white font-black uppercase tracking-wide shadow-md flex flex-col items-center justify-center px-1 transition active:scale-[0.98]';
+                btn.firstElementChild.innerText = 'CANCEL BET';
+                sub.innerText = `(${st.queuedAmt.toFixed(0)} LKR queued)`;
                 return;
             }
 
             btn.className = 'flex-1 min-h-[3.5rem] rounded-md bg-gradient-to-b from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-black uppercase tracking-wide shadow-md flex flex-col items-center justify-center px-1 transition active:scale-[0.98]';
-            titleSpan.innerText = 'PLACE A BET';
-            sub.className = 'text-[10px] font-bold text-orange-100 mt-0.5';
+            btn.firstElementChild.innerText = 'PLACE A BET';
             sub.innerText = '(on the next round)';
         }
 
-        function updateCrashStatsBar() {
+        function seedCrashLiveBetsTable() {
+            const sampleUsers = [
+                'Player_9841', 'KandyAce', 'ColomboKing', 'GallePro', 'Dilshan_LK',
+                'KasunBet', 'MataraStar', 'NegomboX', 'Tharindu99', 'Saman_SL'
+            ];
+            crashBetsCountNum = Math.floor(175 + Math.random() * 35);
+            crashTotalBetsSum = parseFloat((88000 + Math.random() * 22000).toFixed(2));
+            crashTotalWinsSum = 0;
+
+            crashLiveBetsRows = Array.from({ length: 8 }, () => {
+                const u = sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
+                const bet = [100, 200, 400, 500, 1000, 2000][Math.floor(Math.random() * 6)];
+                const cashed = Math.random() < 0.45;
+                const oddsVal = cashed ? (1.15 + Math.random() * 1.45).toFixed(2) : null;
+                const winVal = cashed ? (bet * parseFloat(oddsVal)).toFixed(2) : null;
+                if (cashed) crashTotalWinsSum += parseFloat(winVal);
+                return { username: u, odds: oddsVal ? oddsVal + 'x' : '-', bet: bet + ' LKR', win: winVal ? winVal + ' LKR' : '-' };
+            });
+
+            renderCrashLiveBetsTable();
+            updateCrashLiveStatsHeader();
+        }
+
+        function updateCrashLiveStatsHeader() {
             document.getElementById('crash-stat-count').innerHTML = `<i class="fas fa-user mr-1 text-[10px]"></i>${crashBetsCountNum}`;
             document.getElementById('crash-stat-total-bet').innerHTML = `<i class="fas fa-coins mr-1 text-[10px]"></i>${crashTotalBetsSum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} LKR`;
-            document.getElementById('crash-stat-total-win').innerHTML = `<i class="fas fa-trophy mr-1 text-[10px]"></i>${crashTotalWinsSum.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} LKR`;
+            document.getElementById('crash-stat-total-win').innerHTML = `<i class="fas fa-trophy mr-1 text-[10px]"></i>${Math.round(crashTotalWinsSum).toLocaleString('en-US')} LKR`;
         }
 
-        function seedCrashLiveTable() {
-            crashLiveBetsRows = [
-                { user: 'id568621', odds: '—', bet: '2,000', win: '—' },
-                { user: 'id564484', odds: '—', bet: '1,200', win: '—' },
-                { user: 'id465193', odds: '—', bet: '200', win: '—' },
-                { user: 'id128816', odds: '—', bet: '1,200', win: '—' },
-                { user: 'id949328', odds: '—', bet: '1,200', win: '—' },
-                { user: 'id209876', odds: '—', bet: '200', win: '—' },
-                { user: 'id891716', odds: '—', bet: '500', win: '—' }
-            ];
-            renderCrashLiveTable();
-        }
-
-        function prependCrashLiveBetRow(suffix, betAmt, odds, winAmt) {
-            crashLiveBetsRows.unshift({
-                user: `id${suffix}`,
-                odds: odds ? `${odds}x` : '—',
-                bet: Number(betAmt).toLocaleString('en-US'),
-                win: winAmt ? `${winAmt.toFixed(2)}` : '—'
-            });
-            crashLiveBetsRows = crashLiveBetsRows.slice(0, 10);
-            renderCrashLiveTable();
-        }
-
-        function renderCrashLiveTable() {
+        function renderCrashLiveBetsTable() {
             const tbody = document.getElementById('crash-live-bets-tbody');
             if (!tbody) return;
-            tbody.innerHTML = crashLiveBetsRows.map(r => `
-                <tr class="hover:bg-white/5">
-                    <td class="py-2.5 px-3 text-slate-200 font-semibold">${r.user}</td>
-                    <td class="py-2.5 px-2 text-center text-amber-300 font-bold">${r.odds}</td>
-                    <td class="py-2.5 px-2 text-right text-slate-200 font-bold">${r.bet}</td>
-                    <td class="py-2.5 px-3 text-right text-emerald-400 font-bold">${r.win}</td>
+            tbody.innerHTML = crashLiveBetsRows.map(row => `
+                <tr class="hover:bg-white/5 transition">
+                    <td class="py-2.5 px-3 font-bold text-slate-200">${row.username}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold ${row.odds !== '-' ? 'text-amber-300' : 'text-slate-500'}">${row.odds}</td>
+                    <td class="py-2.5 px-2 text-right font-bold text-slate-200">${row.bet}</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold ${row.win !== '-' ? 'text-emerald-400' : 'text-slate-500'}">${row.win}</td>
                 </tr>
             `).join('');
         }
 
-        function recordCrashHistory(stake, mult, winAmt, won) {
+        function recordCrashPersonalHistory(stake, mult, payout, won) {
             myCrashHistory.unshift({
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 stake: stake.toFixed(2),
-                mult: `${mult.toFixed(2)}x`,
-                win: won ? `+${winAmt.toFixed(2)}` : '0.00',
+                mult: mult.toFixed(2) + 'x',
+                payout: payout.toFixed(2),
                 won
             });
             myCrashHistory = myCrashHistory.slice(0, 30);
@@ -4902,7 +4247,7 @@
 
         function openCrashHistoryModal() {
             const body = document.getElementById('crash-history-modal-body');
-            if (!myCrashHistory || myCrashHistory.length === 0) {
+            if (!myCrashHistory.length) {
                 body.innerHTML = `
                     <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-slate-300 text-2xl mb-3">
                         <i class="fas fa-search"></i>
@@ -4910,19 +4255,18 @@
                     <p class="text-sm font-bold text-slate-200">You haven't placed any bets yet</p>
                 `;
             } else {
-                body.innerHTML = `
-                    <div class="w-full space-y-2 max-h-64 overflow-y-auto text-left">
-                        ${myCrashHistory.map(item => `
-                            <div class="bg-[#121c2d] p-2.5 rounded-lg flex justify-between items-center border border-white/10 text-xs">
-                                <div>
-                                    <span class="font-bold text-white">Stake: ${item.stake} LKR</span>
-                                    <span class="block text-[10px] text-slate-400">${item.time} • ${item.mult}</span>
-                                </div>
-                                <span class="font-black ${item.won ? 'text-emerald-400' : 'text-rose-400'}">${item.won ? item.win + ' LKR' : 'Lost'}</span>
-                            </div>
-                        `).join('')}
+                body.className = 'p-4 max-h-80 overflow-y-auto space-y-2.5 text-xs text-left';
+                body.innerHTML = myCrashHistory.map(item => `
+                    <div class="bg-[#121c2d] rounded-lg p-3 flex justify-between items-center border border-white/10">
+                        <div>
+                            <span class="font-bold text-white block">Bet: ${item.stake} LKR @ ${item.mult}</span>
+                            <span class="text-[10px] text-slate-400">${item.time}</span>
+                        </div>
+                        <span class="font-extrabold ${item.won ? 'text-emerald-400' : 'text-rose-400'}">
+                            ${item.won ? '+' + item.payout + ' LKR' : 'Crashed'}
+                        </span>
                     </div>
-                `;
+                `).join('');
             }
             document.getElementById('crash-history-modal').classList.remove('hidden');
         }
@@ -4939,126 +4283,966 @@
             document.getElementById('crash-tc-modal').classList.add('hidden');
         }
 
-        // ==================== OTHER MINI GAMES ====================
+        // ==================== PLINKO (BGAMING) GAME ENGINE ====================
+        const PLINKO_MULTIPLIERS = {
+            8: {
+                Low: [5.6, 2.1, 1.1, 1, 0.5, 1, 1.1, 2.1, 5.6],
+                Normal: [13, 3, 1.3, 0.7, 0.4, 0.7, 1.3, 3, 13],
+                High: [29, 4, 1.5, 0.3, 0.2, 0.3, 1.5, 4, 29]
+            }
+        };
+
+        function getPlinkoBucketsArray() {
+            const base = PLINKO_MULTIPLIERS[8][plinkoRisk];
+            const scale = plinkoLines === 8 ? 1 : (1 + (plinkoLines - 8) * 0.12);
+            return base.map((val, idx) => {
+                const isEdge = idx === 0 || idx === base.length - 1;
+                const isNearEdge = idx === 1 || idx === base.length - 2;
+                const mult = isEdge
+                    ? Number((val * scale).toFixed(1))
+                    : isNearEdge
+                        ? Number((val * (1 + (plinkoLines - 8) * 0.04)).toFixed(1))
+                        : val;
+                return mult;
+            });
+        }
+
+        function startPlinkoSplashThenBoard() {
+            stopPlinkoTimers();
+            document.getElementById('plinko-splash-screen').classList.remove('hidden');
+            document.getElementById('plinko-active-board').classList.add('hidden');
+
+            const bar = document.getElementById('plinko-splash-bar');
+            bar.style.width = '25%';
+            setTimeout(() => { if (bar) bar.style.width = '68%'; }, 260);
+            setTimeout(() => { if (bar) bar.style.width = '100%'; }, 560);
+
+            plinkoSplashTimer = setTimeout(() => {
+                if (!document.getElementById('screen-minigame').classList.contains('hidden') && activeMiniGame === 'Pinko') {
+                    document.getElementById('plinko-splash-screen').classList.add('hidden');
+                    document.getElementById('plinko-active-board').classList.remove('hidden');
+                    renderPlinkoLinesSelector();
+                    renderPlinkoBoard();
+                    updatePlinkoControlsUI();
+                }
+            }, 850);
+        }
+
+        function stopPlinkoTimers() {
+            clearTimeout(plinkoSplashTimer);
+            clearInterval(plinkoAutoTimer);
+            plinkoSplashTimer = null;
+            plinkoAutoTimer = null;
+            if (plinkoBetMode === 'Auto') {
+                plinkoBetMode = 'Manual';
+                updatePlinkoControlsUI();
+            }
+        }
+
+        function togglePlinkoSound() {
+            plinkoSoundOn = !plinkoSoundOn;
+            const icon = document.getElementById('plinko-sound-icon');
+            if (icon) {
+                icon.className = plinkoSoundOn ? 'fas fa-volume-up' : 'fas fa-volume-mute text-rose-300';
+            }
+        }
+
+        function renderPlinkoLinesSelector() {
+            const listEl = document.getElementById('plinko-lines-list');
+            if (!listEl) return;
+            const lineNums = [16, 15, 14, 13, 12, 11, 10, 9, 8];
+            listEl.innerHTML = lineNums.map(n => {
+                const selected = n === plinkoLines;
+                return `<button type="button" onclick="selectPlinkoLines(${n})" class="w-6 h-5 rounded flex items-center justify-center transition ${selected ? 'bg-white text-slate-950 font-black shadow scale-110' : 'hover:text-white'}">${n}</button>`;
+            }).join('');
+        }
+
+        function selectPlinkoLines(n) {
+            plinkoLines = n;
+            renderPlinkoLinesSelector();
+            renderPlinkoBoard();
+        }
+
+        function setPlinkoRisk(risk) {
+            plinkoRisk = risk;
+            ['High', 'Normal', 'Low'].forEach(r => {
+                const btn = document.getElementById('plinko-risk-' + r);
+                if (!btn) return;
+                if (r === risk) {
+                    btn.className = 'w-full px-2 py-1 rounded-md flex items-center space-x-1.5 bg-purple-950/80 text-white shadow-inner transition';
+                } else {
+                    btn.className = 'w-full px-2 py-1 rounded-md flex items-center space-x-1.5 text-purple-200 hover:bg-white/10 transition';
+                }
+            });
+            renderPlinkoBoard();
+        }
+
+        function setPlinkoBetMode(mode) {
+            plinkoBetMode = mode;
+            const manBtn = document.getElementById('plinko-mode-Manual');
+            const autoBtn = document.getElementById('plinko-mode-Auto');
+            if (mode === 'Manual') {
+                clearInterval(plinkoAutoTimer);
+                plinkoAutoTimer = null;
+                manBtn.className = 'w-full px-2 py-1.5 rounded-md flex items-center space-x-1.5 bg-purple-950/80 text-white shadow-inner transition';
+                autoBtn.className = 'w-full px-2 py-1.5 rounded-md flex items-center space-x-1.5 text-purple-200 hover:bg-white/10 transition';
+            } else {
+                manBtn.className = 'w-full px-2 py-1.5 rounded-md flex items-center space-x-1.5 text-purple-200 hover:bg-white/10 transition';
+                autoBtn.className = 'w-full px-2 py-1.5 rounded-md flex items-center space-x-1.5 bg-purple-950/80 text-white shadow-inner transition';
+            }
+            updatePlinkoControlsUI();
+        }
+
+        function updatePlinkoControlsUI() {
+            const betDisp = document.getElementById('plinko-bet-display');
+            if (betDisp) betDisp.innerText = plinkoBetAmount.toFixed(2) + ' LKR';
+
+            const playLabel = document.getElementById('plinko-play-label');
+            if (playLabel) {
+                if (plinkoBetMode === 'Auto' && plinkoAutoTimer) {
+                    playLabel.innerText = 'STOP';
+                } else {
+                    playLabel.innerText = 'PLAY';
+                }
+            }
+
+            const lastWinEl = document.getElementById('plinko-last-win-pill');
+            if (lastWinEl && plinkoLastWin !== null) {
+                lastWinEl.innerText = `• Last: ${plinkoLastWin.toFixed(2)} LKR`;
+            }
+        }
+
+        function setPlinkoBetAmount(val) {
+            plinkoBetAmount = Math.max(20, Number(val));
+            updatePlinkoControlsUI();
+        }
+
+        function stepPlinkoBetAmount(delta) {
+            plinkoBetAmount = Math.max(20, plinkoBetAmount + delta);
+            updatePlinkoControlsUI();
+        }
+
+        function setPlinkoMaxBet() {
+            if (!currentUser) return;
+            const bal = Math.floor(parseFloat(currentUser.balance) || 0);
+            plinkoBetAmount = Math.max(20, bal > 0 ? bal : 200);
+            updatePlinkoControlsUI();
+        }
+
+        function renderPlinkoBoard() {
+            const pegContainer = document.getElementById('plinko-peg-container');
+            const bucketsRow = document.getElementById('plinko-buckets-row');
+            if (!pegContainer || !bucketsRow) return;
+
+            pegContainer.innerHTML = '';
+            const visualRows = Math.min(8, Math.max(6, plinkoLines));
+            const topPegs = 3;
+
+            for (let r = 0; r < visualRows; r++) {
+                const countInRow = topPegs + r;
+                const yPct = 8 + (r / Math.max(1, visualRows - 1)) * 84;
+                const rowDiv = document.createElement('div');
+                rowDiv.style.top = yPct + '%';
+                rowDiv.className = 'absolute left-0 right-0 -translate-y-1/2 flex items-center justify-center gap-4 sm:gap-5 pointer-events-none';
+
+                for (let c = 0; c < countInRow; c++) {
+                    const peg = document.createElement('span');
+                    peg.className = 'w-2 h-2 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.85)] inline-block';
+                    rowDiv.appendChild(peg);
+                }
+                pegContainer.appendChild(rowDiv);
+            }
+
+            const mults = getPlinkoBucketsArray();
+            bucketsRow.style.gridTemplateColumns = `repeat(${mults.length}, minmax(0, 1fr))`;
+            bucketsRow.innerHTML = mults.map((m, idx) => {
+                let colorClass = 'bg-amber-400 text-slate-950 border-amber-200';
+                if (m >= 10) colorClass = 'bg-rose-500 text-white border-rose-300';
+                else if (m >= 3) colorClass = 'bg-orange-500 text-white border-orange-300';
+                else if (m >= 1.2) colorClass = 'bg-amber-400 text-slate-950 border-amber-200';
+                else colorClass = 'bg-yellow-300 text-slate-950 border-yellow-100';
+
+                return `<div id="plinko-bucket-${idx}" class="py-1.5 rounded-md border text-[10px] font-black text-center shadow transition-transform duration-150 ${colorClass}">${m}</div>`;
+            }).join('');
+        }
+
+        function handlePlinkoPlayClick() {
+            if (!currentUser) return;
+
+            if (plinkoBetMode === 'Auto') {
+                if (plinkoAutoTimer) {
+                    clearInterval(plinkoAutoTimer);
+                    plinkoAutoTimer = null;
+                    updatePlinkoControlsUI();
+                    return;
+                }
+                launchPlinkoBallSingle();
+                plinkoAutoTimer = setInterval(() => {
+                    if (document.getElementById('screen-minigame').classList.contains('hidden') || activeMiniGame !== 'Pinko') {
+                        clearInterval(plinkoAutoTimer);
+                        plinkoAutoTimer = null;
+                        return;
+                    }
+                    const ok = launchPlinkoBallSingle();
+                    if (!ok) {
+                        clearInterval(plinkoAutoTimer);
+                        plinkoAutoTimer = null;
+                        updatePlinkoControlsUI();
+                    }
+                }, 950);
+                updatePlinkoControlsUI();
+                return;
+            }
+
+            launchPlinkoBallSingle();
+        }
+
+        function launchPlinkoBallSingle() {
+            if (!currentUser) return false;
+            const stake = plinkoBetAmount;
+            if (isNaN(stake) || stake < 20) {
+                showNotFoundCard('Minimum Plinko bet is 20.00 LKR');
+                return false;
+            }
+            if (parseFloat(currentUser.balance) < stake) {
+                openDepositNoticeModal();
+                return false;
+            }
+
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+            updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+            const pegContainer = document.getElementById('plinko-peg-container');
+            const buckets = getPlinkoBucketsArray();
+            const totalBuckets = buckets.length;
+
+            const ball = document.createElement('div');
+            ball.className = 'w-3.5 h-3.5 rounded-full bg-pink-500 border border-pink-200 shadow-[0_0_10px_#ec4899] absolute z-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none';
+            ball.style.left = '50%';
+            ball.style.top = '4%';
+            pegContainer.appendChild(ball);
+
+            let posIdx = Math.floor(totalBuckets / 2);
+            const steps = 6;
+            let step = 0;
+
+            const stepTimer = setInterval(() => {
+                step++;
+                const dir = Math.random() < 0.5 ? -1 : 1;
+                posIdx = Math.max(0, Math.min(totalBuckets - 1, posIdx + dir));
+                const xPct = 10 + (posIdx / Math.max(1, totalBuckets - 1)) * 80;
+                const yPct = 6 + (step / steps) * 90;
+                ball.style.left = xPct + '%';
+                ball.style.top = yPct + '%';
+
+                if (step >= steps) {
+                    clearInterval(stepTimer);
+                    setTimeout(() => {
+                        if (ball && ball.parentNode) ball.parentNode.removeChild(ball);
+                    }, 180);
+
+                    const mult = buckets[posIdx];
+                    const payout = parseFloat((stake * mult).toFixed(2));
+                    currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
+                    localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                    updateBalancesUI();
+                    if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+                    plinkoLastWin = payout;
+                    updatePlinkoControlsUI();
+
+                    const bucketEl = document.getElementById('plinko-bucket-' + posIdx);
+                    if (bucketEl) {
+                        bucketEl.classList.add('scale-125', 'ring-2', 'ring-white');
+                        setTimeout(() => bucketEl.classList.remove('scale-125', 'ring-2', 'ring-white'), 360);
+                    }
+                }
+            }, 95);
+
+            return true;
+        }
+
+        // ==================== APPLE OF FORTUNE (8x5 WOOD BOARD) ENGINE ====================
+        function toggleAofSound() {
+            aofSoundOn = !aofSoundOn;
+            const icon = document.getElementById('aof-sound-icon');
+            if (icon) {
+                icon.className = aofSoundOn ? 'fas fa-volume-up' : 'fas fa-volume-mute text-rose-200';
+            }
+        }
+
+        function toggleAofStakePopover() {
+            if (aofActive) return;
+            const pop = document.getElementById('aof-stake-popover');
+            if (pop) pop.classList.toggle('hidden');
+        }
+
+        function selectAofStake(amt) {
+            if (aofActive) return;
+            aofStake = Number(amt);
+            const label = document.getElementById('aof-stake-label');
+            if (label) label.innerText = aofStake.toLocaleString('en-US') + ' LKR';
+            const pop = document.getElementById('aof-stake-popover');
+            if (pop) pop.classList.add('hidden');
+        }
+
+        function setAofBanner(msg, highlightClass = 'text-amber-100') {
+            const el = document.getElementById('aof-top-banner-text');
+            if (!el) return;
+            el.className = `text-xs sm:text-sm font-extrabold tracking-wide block truncate ${highlightClass}`;
+            el.innerText = msg;
+        }
+
+        function initAppleOfFortuneBoard() {
+            stopAofAuto();
+            aofActive = false;
+            aofCurrentRow = 0;
+            aofPickedCols = [];
+            aofRowBoards = [];
+
+            const stakeLabel = document.getElementById('aof-stake-label');
+            if (stakeLabel) stakeLabel.innerText = aofStake.toLocaleString('en-US') + ' LKR';
+
+            const pop = document.getElementById('aof-stake-popover');
+            if (pop) pop.classList.add('hidden');
+
+            setAofBanner('Please place your bet', 'text-amber-100');
+            updateAofMainButtonUI();
+            renderAppleOfFortuneGrid(false);
+        }
+
+        function buildAppleRowLayout(rowIdx) {
+            const badCount = rowIdx < 4 ? 1 : rowIdx < 7 ? 2 : 3;
+            const cols = [0, 1, 2, 3, 4];
+            for (let i = cols.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cols[i], cols[j]] = [cols[j], cols[i]];
+            }
+            const badSet = new Set(cols.slice(0, badCount));
+            return [0, 1, 2, 3, 4].map(c => (badSet.has(c) ? 'bad' : 'apple'));
+        }
+
+        function renderAppleOfFortuneGrid(revealAll = false) {
+            const container = document.getElementById('aof-grid-rows');
+            if (!container) return;
+
+            let html = '';
+            for (let r = AOF_ROW_MULTS.length - 1; r >= 0; r--) {
+                const mult = AOF_ROW_MULTS[r].toFixed(2);
+                const isCurrentRow = aofActive && r === aofCurrentRow;
+                const isPastRow = aofActive && r < aofCurrentRow;
+                const pickedColForRow = aofPickedCols[r];
+
+                let tilesHtml = '';
+                for (let c = 0; c < AOF_COLS; c++) {
+                    const rowLayout = aofRowBoards[r];
+                    const tileType = rowLayout ? rowLayout[c] : 'apple';
+                    const isPicked = pickedColForRow === c;
+
+                    let innerContent = '';
+                    let tileExtraCls = 'aof-wood-tile cursor-default opacity-90';
+
+                    if (isCurrentRow) {
+                        tileExtraCls = 'aof-wood-tile cursor-pointer ring-2 ring-amber-300/80 hover:brightness-110 active:scale-95';
+                    }
+
+                    if (isPicked || (revealAll && rowLayout)) {
+                        if (tileType === 'apple') {
+                            tileExtraCls = isPicked
+                                ? 'bg-gradient-to-b from-emerald-800 to-emerald-950 border border-emerald-400 shadow-inner'
+                                : 'bg-gradient-to-b from-amber-950/80 to-stone-950/90 border border-amber-500/30 opacity-75';
+                            innerContent = `<i class="fas fa-apple-alt text-base sm:text-lg ${isPicked ? 'text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.8)]' : 'text-red-400/75'}"></i>`;
+                        } else {
+                            tileExtraCls = isPicked
+                                ? 'bg-gradient-to-b from-rose-900 to-slate-950 border border-rose-500 shadow-inner'
+                                : 'bg-gradient-to-b from-slate-800/80 to-slate-950/90 border border-slate-600/30 opacity-65';
+                            innerContent = `<i class="fas fa-skull-crossbones text-sm sm:text-base ${isPicked ? 'text-rose-400' : 'text-slate-400'}"></i>`;
+                        }
+                    } else if (isPastRow && !isPicked) {
+                        tileExtraCls = 'aof-wood-tile opacity-55';
+                    }
+
+                    const clickAttr = isCurrentRow ? `onclick="pickAppleTile(${c})"` : '';
+                    tilesHtml += `
+                        <button type="button" ${clickAttr} class="h-8 sm:h-9 rounded-md ${tileExtraCls} flex items-center justify-center transition">
+                            ${innerContent}
+                        </button>
+                    `;
+                }
+
+                const multBadgeCls = isCurrentRow
+                    ? 'aof-stone-mult aof-stone-mult-active'
+                    : isPastRow
+                        ? 'aof-stone-mult text-emerald-300'
+                        : 'aof-stone-mult text-amber-100';
+
+                html += `
+                    <div class="grid grid-cols-12 gap-1 items-center">
+                        <div class="col-span-9 grid grid-cols-5 gap-1">
+                            ${tilesHtml}
+                        </div>
+                        <div class="col-span-3 h-8 sm:h-9 rounded-md ${multBadgeCls} border border-slate-900/60 flex items-center justify-center text-[11px] sm:text-xs font-black tracking-tight">
+                            ${mult}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+
+            const statusBadge = document.getElementById('aof-round-status-badge');
+            if (statusBadge) {
+                statusBadge.innerText = aofActive
+                    ? `Row ${aofCurrentRow + 1} / 8 • x${AOF_ROW_MULTS[aofCurrentRow].toFixed(2)}`
+                    : 'Row 1 / 8';
+            }
+        }
+
+        function updateAofMainButtonUI() {
+            const btn = document.getElementById('aof-main-play-btn');
+            const icon = document.getElementById('aof-main-play-icon');
+            const label = document.getElementById('aof-main-play-label');
+            if (!btn || !icon || !label) return;
+
+            if (aofActive && aofCurrentRow > 0) {
+                btn.className = 'w-20 h-20 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 border-4 border-amber-200 shadow-[0_8px_22px_rgba(245,158,11,0.5)] flex flex-col items-center justify-center text-slate-950 shrink-0 transition active:scale-95';
+                icon.className = 'fas fa-hand-holding-usd text-xl drop-shadow';
+                label.classList.remove('hidden');
+                label.innerText = 'TAKE';
+            } else if (aofActive) {
+                btn.className = 'w-20 h-20 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-800 border-4 border-emerald-300/50 opacity-85 flex flex-col items-center justify-center text-white shrink-0 transition';
+                icon.className = 'fas fa-apple-alt text-2xl drop-shadow';
+                label.classList.add('hidden');
+            } else {
+                btn.className = 'w-20 h-20 rounded-full aof-green-play-btn flex flex-col items-center justify-center text-white shrink-0 transition';
+                icon.className = 'fas fa-play text-2xl ml-1 drop-shadow';
+                label.classList.add('hidden');
+            }
+        }
+
+        function startAofRound() {
+            if (!currentUser) return false;
+            if (isNaN(aofStake) || aofStake < 20) {
+                showNotFoundCard('Minimum Apple Of Fortune stake is 20 LKR');
+                return false;
+            }
+            if (parseFloat(currentUser.balance) < aofStake) {
+                openDepositNoticeModal();
+                return false;
+            }
+
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - aofStake).toFixed(2));
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+            updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+            aofActive = true;
+            aofCurrentRow = 0;
+            aofPickedCols = [];
+            aofRowBoards = Array.from({ length: AOF_ROW_MULTS.length }, (_, idx) => buildAppleRowLayout(idx));
+
+            const pop = document.getElementById('aof-stake-popover');
+            if (pop) pop.classList.add('hidden');
+
+            setAofBanner(`Pick a tile in Row 1 (x${AOF_ROW_MULTS[0].toFixed(2)})`, 'text-emerald-300');
+            updateAofMainButtonUI();
+            renderAppleOfFortuneGrid(false);
+            return true;
+        }
+
+        function takeAofWinnings() {
+            if (!aofActive || aofCurrentRow <= 0 || !currentUser) return;
+            stopAofAuto();
+            const wonMult = AOF_ROW_MULTS[aofCurrentRow - 1];
+            const payout = parseFloat((aofStake * wonMult).toFixed(2));
+
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+            updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+            aofActive = false;
+            setAofBanner(`Collected +${payout.toFixed(2)} LKR (x${wonMult.toFixed(2)})!`, 'text-emerald-300');
+            updateAofMainButtonUI();
+            renderAppleOfFortuneGrid(true);
+        }
+
+        function pickAppleTile(colIdx) {
+            if (!aofActive || !currentUser) return;
+            const currentLayout = aofRowBoards[aofCurrentRow];
+            if (!currentLayout) return;
+
+            aofPickedCols[aofCurrentRow] = colIdx;
+            const chosenType = currentLayout[colIdx];
+
+            if (chosenType === 'bad') {
+                stopAofAuto();
+                aofActive = false;
+                setAofBanner(`Busted on Row ${aofCurrentRow + 1}! Lost ${aofStake.toFixed(2)} LKR`, 'text-rose-400');
+                updateAofMainButtonUI();
+                renderAppleOfFortuneGrid(true);
+                return;
+            }
+
+            const rowMult = AOF_ROW_MULTS[aofCurrentRow];
+            const potentialWin = (aofStake * rowMult).toFixed(2);
+
+            if (aofCurrentRow === AOF_ROW_MULTS.length - 1) {
+                stopAofAuto();
+                const finalPayout = parseFloat((aofStake * rowMult).toFixed(2));
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + finalPayout).toFixed(2));
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+                aofActive = false;
+                setAofBanner(`TOP ROW x${rowMult.toFixed(2)}! Won +${finalPayout.toFixed(2)} LKR!`, 'text-amber-300');
+                updateAofMainButtonUI();
+                renderAppleOfFortuneGrid(true);
+                return;
+            }
+
+            aofCurrentRow++;
+            setAofBanner(`Row ${aofCurrentRow} cleared! Take ${potentialWin} LKR or pick Row ${aofCurrentRow + 1}`, 'text-emerald-300');
+            updateAofMainButtonUI();
+            renderAppleOfFortuneGrid(false);
+        }
+
+        function handleAofMainButton() {
+            if (aofActive && aofCurrentRow > 0) {
+                takeAofWinnings();
+            } else if (!aofActive) {
+                startAofRound();
+            }
+        }
+
+        function stopAofAuto() {
+            clearInterval(aofAutoTimer);
+            aofAutoTimer = null;
+            aofAutoEnabled = false;
+            const btn = document.getElementById('aof-auto-btn');
+            if (btn) {
+                btn.className = 'col-span-7 py-2.5 rounded-lg bg-gradient-to-b from-purple-500 via-purple-600 to-purple-800 hover:from-purple-400 hover:to-purple-700 border-2 border-slate-700 text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-md transition active:scale-95';
+                btn.innerText = 'AUTO';
+            }
+        }
+
+        function toggleAofAutoMode() {
+            if (aofAutoEnabled) {
+                stopAofAuto();
+                return;
+            }
+            aofAutoEnabled = true;
+            const btn = document.getElementById('aof-auto-btn');
+            if (btn) {
+                btn.className = 'col-span-7 py-2.5 rounded-lg bg-gradient-to-b from-amber-400 via-amber-500 to-amber-700 border-2 border-amber-200 text-slate-950 text-xs sm:text-sm font-black uppercase tracking-wider shadow-md transition active:scale-95';
+                btn.innerText = 'AUTO ON';
+            }
+
+            if (!aofActive) {
+                if (!startAofRound()) {
+                    stopAofAuto();
+                    return;
+                }
+            }
+
+            aofAutoTimer = setInterval(() => {
+                if (document.getElementById('screen-minigame').classList.contains('hidden') || activeMiniGame !== 'Apple') {
+                    stopAofAuto();
+                    return;
+                }
+                if (!aofActive) {
+                    const started = startAofRound();
+                    if (!started) stopAofAuto();
+                    return;
+                }
+                if (aofCurrentRow >= 2 && Math.random() < 0.45) {
+                    takeAofWinnings();
+                    return;
+                }
+                const randomCol = Math.floor(Math.random() * AOF_COLS);
+                pickAppleTile(randomCol);
+            }, 650);
+        }
+
+        // ==================== UNDER OR OVER 7 ENGINE ====================
+        function renderDicePips(dieContainerId, value) {
+            const container = document.getElementById(dieContainerId);
+            if (!container) return;
+            const faceEl = container.querySelector('div');
+            if (!faceEl) return;
+
+            const pipPositions = {
+                1: [4],
+                2: [2, 6],
+                3: [2, 4, 6],
+                4: [0, 2, 6, 8],
+                5: [0, 2, 4, 6, 8],
+                6: [0, 2, 3, 5, 6, 8]
+            };
+            const activeSet = new Set(pipPositions[value] || pipPositions[1]);
+            const pipColor = value === 1 || value === 4 ? 'bg-rose-600' : 'bg-slate-900';
+
+            let cells = '';
+            for (let i = 0; i < 9; i++) {
+                if (activeSet.has(i)) {
+                    cells += `<span class="w-3.5 h-3.5 rounded-full ${pipColor} shadow-inner block"></span>`;
+                } else {
+                    cells += `<span class="w-3.5 h-3.5 block"></span>`;
+                }
+            }
+            faceEl.innerHTML = cells;
+        }
+
+        function initUnderOver7Board() {
+            u7Rolling = false;
+            u7Choice = null;
+            u7Die1 = 4;
+            u7Die2 = 1;
+            renderDicePips('u7-die-1', u7Die1);
+            renderDicePips('u7-die-2', u7Die2);
+            updateU7ChoiceUI();
+            updateU7StakeUI();
+            document.getElementById('u7-header-status').innerText = 'Select your odds';
+            document.getElementById('u7-roll-sum-badge').innerText = 'Sum: —';
+            document.getElementById('u7-result-text').innerText = 'Pick Over 7, Equal 7 or Under 7';
+        }
+
+        function selectU7Choice(choice) {
+            if (u7Rolling) return;
+            u7Choice = choice;
+            updateU7ChoiceUI();
+            const labelMap = {
+                over: 'Over 7 (Sum 8–12 • x 2.3)',
+                equal: 'Equal 7 (Sum 7 • x 5.8)',
+                under: 'Under 7 (Sum 2–6 • x 2.3)'
+            };
+            document.getElementById('u7-header-status').innerText = labelMap[choice] || 'Select your odds';
+        }
+
+        function updateU7ChoiceUI() {
+            ['over', 'equal', 'under'].forEach(key => {
+                const card = document.getElementById('u7-choice-' + key);
+                const radio = document.getElementById('u7-radio-' + key);
+                if (!card || !radio) return;
+                if (u7Choice === key) {
+                    card.className = 'bg-[#363d52] border-2 border-amber-400 rounded-xl p-2 flex flex-col items-center justify-center shadow-[0_0_12px_rgba(251,191,36,0.35)] transition';
+                    radio.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 block"></span>';
+                } else {
+                    card.className = 'bg-[#2a2f3d] hover:bg-[#323849] border-2 border-white/15 rounded-xl p-2 flex flex-col items-center justify-center transition';
+                    radio.innerHTML = '';
+                }
+            });
+        }
+
+        function updateU7StakeUI() {
+            const label = document.getElementById('u7-stake-label');
+            if (label) label.innerText = Math.round(u7Stake).toLocaleString('en-US') + ' LKR';
+        }
+
+        function applyU7Modifier(mod) {
+            if (u7Rolling || !currentUser) return;
+            const bal = Math.max(20, Math.floor(parseFloat(currentUser.balance) || 0));
+            if (mod === 'MIN') u7Stake = 20;
+            else if (mod === 'X2') u7Stake = Math.min(bal, Math.max(20, u7Stake * 2));
+            else if (mod === 'X/2') u7Stake = Math.max(20, Math.floor(u7Stake / 2));
+            else if (mod === 'MAX') u7Stake = bal;
+            updateU7StakeUI();
+        }
+
+        function cycleU7PresetStake() {
+            if (u7Rolling) return;
+            u7PresetIndex = (u7PresetIndex + 1) % U7_PRESET_STAKES.length;
+            u7Stake = U7_PRESET_STAKES[u7PresetIndex];
+            updateU7StakeUI();
+        }
+
+        function resetUnderOver7Round() {
+            if (u7Rolling) return;
+            u7Stake = 200;
+            u7PresetIndex = 1;
+            initUnderOver7Board();
+        }
+
+        function playUnderOver7Round() {
+            if (u7Rolling || !currentUser) return;
+            if (!u7Choice) {
+                document.getElementById('u7-header-status').innerText = 'Please select Over 7, Equal 7 or Under 7!';
+                showNotFoundCard('Select Over 7, Equal 7 or Under 7');
+                return;
+            }
+            const stake = Math.round(u7Stake);
+            if (isNaN(stake) || stake < 20) {
+                showNotFoundCard('Minimum stake is 20 LKR');
+                return;
+            }
+            if (parseFloat(currentUser.balance) < stake) {
+                openDepositNoticeModal();
+                return;
+            }
+
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+            updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+            u7Rolling = true;
+            document.getElementById('u7-header-status').innerText = 'Rolling dice...';
+            const d1Wrap = document.getElementById('u7-die-1');
+            const d2Wrap = document.getElementById('u7-die-2');
+            d1Wrap.classList.add('dice-rolling');
+            d2Wrap.classList.add('dice-rolling');
+
+            let ticks = 0;
+            const rollTimer = setInterval(() => {
+                ticks++;
+                renderDicePips('u7-die-1', Math.floor(1 + Math.random() * 6));
+                renderDicePips('u7-die-2', Math.floor(1 + Math.random() * 6));
+
+                if (ticks >= 9) {
+                    clearInterval(rollTimer);
+                    d1Wrap.classList.remove('dice-rolling');
+                    d2Wrap.classList.remove('dice-rolling');
+
+                    u7Die1 = Math.floor(1 + Math.random() * 6);
+                    u7Die2 = Math.floor(1 + Math.random() * 6);
+                    renderDicePips('u7-die-1', u7Die1);
+                    renderDicePips('u7-die-2', u7Die2);
+
+                    const sum = u7Die1 + u7Die2;
+                    const outcome = sum > 7 ? 'over' : (sum < 7 ? 'under' : 'equal');
+                    const outcomeText = sum > 7 ? 'Over 7' : (sum < 7 ? 'Under 7' : 'Equal 7');
+                    document.getElementById('u7-roll-sum-badge').innerText = `Sum: ${sum} (${outcomeText})`;
+
+                    if (outcome === u7Choice) {
+                        const mult = U7_ODDS[u7Choice];
+                        const payout = parseFloat((stake * mult).toFixed(2));
+                        currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
+                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                        updateBalancesUI();
+                        if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+
+                        document.getElementById('u7-header-status').innerText = `WIN! Sum ${sum} (${outcomeText}) • +${payout.toFixed(2)} LKR`;
+                        document.getElementById('u7-result-text').innerText = `Won +${payout.toFixed(2)} LKR (x${mult})`;
+                    } else {
+                        document.getElementById('u7-header-status').innerText = `Sum ${sum} (${outcomeText}) • Try again`;
+                        document.getElementById('u7-result-text').innerText = `Rolled ${u7Die1} + ${u7Die2} = ${sum} (${outcomeText})`;
+                    }
+                    u7Rolling = false;
+                }
+            }, 75);
+        }
+
         function setMiniStake(val) {
             document.getElementById('minigame-stake').value = val;
         }
 
         function selectCarLane(laneIdx) {
+            if (miniGameBusy) return;
             selectedCarLane = laneIdx;
             [0, 1, 2].forEach(i => {
                 const btn = document.getElementById('car-lane-btn-' + i);
-                if (btn) {
-                    btn.className = i === laneIdx
-                        ? 'py-3 rounded-xl bg-[#144374] border border-sky-400 text-white'
-                        : 'py-3 rounded-xl bg-[#1d273b] border border-white/15';
+                const lane = document.getElementById('car-lane-' + i);
+                if (i === laneIdx) {
+                    btn.className = 'py-3 rounded-xl bg-[#144374] border border-sky-400 text-white';
+                    lane.classList.add('border-2', 'border-amber-400');
+                } else {
+                    btn.className = 'py-3 rounded-xl bg-[#1d273b] border border-white/15 text-slate-300';
+                    lane.classList.remove('border-2', 'border-amber-400');
                 }
             });
         }
 
         function playMiniGameRound() {
-            if (miniGameBusy || !currentUser) return;
-            const stake = parseFloat(document.getElementById('minigame-stake').value);
-            if (isNaN(stake) || stake < 20) { showNotFoundCard('Minimum stake is 20 LKR'); return; }
-            if (currentUser.balance < stake) { showNotFoundCard('Insufficient balance'); return; }
+            if (!currentUser || miniGameBusy) return;
+            const stake = parseFloat(document.getElementById('minigame-stake').value) || 100;
+            if (stake < 20) {
+                showNotFoundCard('Minimum stake is 20 LKR');
+                return;
+            }
+            if (parseFloat(currentUser.balance) < stake) {
+                openDepositNoticeModal();
+                return;
+            }
 
-            miniGameBusy = true;
-            currentUser.balance = parseFloat((currentUser.balance - stake).toFixed(2));
+            currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
             localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
             updateBalancesUI();
+            if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
 
-            const banner = document.getElementById('minigame-result-banner');
-            banner.innerText = `Running ${activeMiniGame}...`;
+            miniGameBusy = true;
+            document.getElementById('minigame-play-btn').disabled = true;
 
-            if (activeMiniGame === 'Car Resing') {
-                [0, 1, 2].forEach(i => { document.getElementById('car-hazard-' + i).innerText = ''; });
-                setTimeout(() => {
-                    const mult = parseFloat((1.2 + Math.random() * 2.5).toFixed(2));
-                    const crashed = Math.random() < 0.42;
-                    [0, 1, 2].forEach(i => {
-                        const hz = document.getElementById('car-hazard-' + i);
-                        if (i === selectedCarLane && crashed) hz.innerText = 'CRASH!';
-                        else if (i !== selectedCarLane && Math.random() < 0.5) hz.innerText = 'BLOCK';
-                    });
-                    if (!crashed) {
-                        const payout = parseFloat((stake * mult).toFixed(2));
-                        currentUser.balance = parseFloat((currentUser.balance + payout).toFixed(2));
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
-                        document.getElementById('car-mult-badge').innerText = mult.toFixed(2) + 'x';
-                        document.getElementById('car-status-line').innerText = `Lane ${selectedCarLane + 1} cleared! Won ${payout.toFixed(2)} LKR`;
-                        banner.innerText = `Won ${payout.toFixed(2)} LKR (${mult}x)`;
-                    } else {
-                        document.getElementById('car-status-line').innerText = `Crashed in Lane ${selectedCarLane + 1}!`;
-                        banner.innerText = `Crashed! Lost ${stake.toFixed(2)} LKR`;
-                    }
-                    miniGameBusy = false;
-                }, 700);
-            } else if (activeMiniGame === 'Bano Run') {
-                setTimeout(() => {
-                    const mult = parseFloat((1.3 + Math.random() * 2.7).toFixed(2));
-                    const dist = Math.round(mult * 65);
-                    const won = Math.random() < 0.56;
-                    document.getElementById('bano-progress-bar').style.width = Math.min(100, dist / 2) + '%';
-                    document.getElementById('bano-dist-badge').innerText = `${dist}m • ${mult.toFixed(2)}x`;
-                    if (won) {
-                        const payout = parseFloat((stake * mult).toFixed(2));
-                        currentUser.balance = parseFloat((currentUser.balance + payout).toFixed(2));
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
-                        document.getElementById('bano-status-line').innerText = `Dashed ${dist}m! Won ${payout.toFixed(2)} LKR`;
-                        banner.innerText = `Won ${payout.toFixed(2)} LKR (${mult}x)`;
-                    } else {
-                        document.getElementById('bano-status-line').innerText = `Tripped at ${dist}m!`;
-                        banner.innerText = `Tripped! Lost ${stake.toFixed(2)} LKR`;
-                    }
-                    miniGameBusy = false;
-                }, 650);
-            } else if (activeMiniGame === 'SMGames') {
-                const syms = ['★', '◆', '♥', '7'];
-                const r0 = syms[Math.floor(Math.random() * syms.length)];
-                const r1 = syms[Math.floor(Math.random() * syms.length)];
-                const r2 = syms[Math.floor(Math.random() * syms.length)];
-                document.getElementById('sm-reel-0').innerText = r0;
-                document.getElementById('sm-reel-1').innerText = r1;
-                document.getElementById('sm-reel-2').innerText = r2;
-                let mult = 0;
-                if (r0 === r1 && r1 === r2) mult = r0 === '7' ? 8.0 : 4.0;
-                else if (r0 === r1 || r1 === r2 || r0 === r2) mult = 1.5;
-                document.getElementById('smgames-mult-badge').innerText = mult > 0 ? mult.toFixed(2) + 'x' : '0.00x';
-                if (mult > 0) {
-                    const payout = parseFloat((stake * mult).toFixed(2));
-                    currentUser.balance = parseFloat((currentUser.balance + payout).toFixed(2));
-                    localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                    updateBalancesUI();
-                    document.getElementById('smgames-status-line').innerText = `Combo hit! Won ${payout.toFixed(2)} LKR`;
-                    banner.innerText = `Won ${payout.toFixed(2)} LKR (${mult}x)`;
-                } else {
-                    document.getElementById('smgames-status-line').innerText = 'No matching symbols — spin again';
-                    banner.innerText = `No match — Lost ${stake.toFixed(2)} LKR`;
-                }
-                miniGameBusy = false;
-            } else if (activeMiniGame === 'Sky Game') {
-                setTimeout(() => {
-                    const mult = parseFloat((1.25 + Math.random() * 3.2).toFixed(2));
-                    const won = Math.random() < 0.55;
-                    document.getElementById('sky-mult-badge').innerText = mult.toFixed(2) + 'x';
-                    document.getElementById('sky-altitude-label').innerText = mult.toFixed(2) + 'x';
-                    if (won) {
-                        const payout = parseFloat((stake * mult).toFixed(2));
-                        currentUser.balance = parseFloat((currentUser.balance + payout).toFixed(2));
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
-                        document.getElementById('sky-status-line').innerText = `High altitude cashout! Won ${payout.toFixed(2)} LKR`;
-                        banner.innerText = `Won ${payout.toFixed(2)} LKR (${mult}x)`;
-                    } else {
-                        document.getElementById('sky-status-line').innerText = `Turbulence at ${mult.toFixed(2)}x!`;
-                        banner.innerText = `Turbulence! Lost ${stake.toFixed(2)} LKR`;
-                    }
-                    miniGameBusy = false;
-                }, 650);
-            }
+            if (activeMiniGame === 'Car Resing') runCarResingRound(stake);
+            else if (activeMiniGame === 'Bano Run') runBanoRound(stake);
+            else if (activeMiniGame === 'SMGames') runSmGamesRound(stake);
+            else if (activeMiniGame === 'Sky Game') runSkyGameRound(stake);
         }
+
+        function finishMiniGameRound(stake, won, mult, summaryMsg) {
+            if (won) {
+                const payout = parseFloat((stake * mult).toFixed(2));
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateBalancesUI();
+                if (window.syncUserBalanceToFirestore) window.syncUserBalanceToFirestore(currentUser.id, currentUser.balance);
+                document.getElementById('minigame-result-banner').innerText = `${summaryMsg} • Won +${payout.toFixed(2)} LKR (${mult}x)`;
+            } else {
+                document.getElementById('minigame-result-banner').innerText = `${summaryMsg} • Lost ${stake.toFixed(2)} LKR`;
+            }
+            miniGameBusy = false;
+            document.getElementById('minigame-play-btn').disabled = false;
+        }
+
+        function runCarResingRound(stake) {
+            [0, 1, 2].forEach(i => { document.getElementById('car-hazard-' + i).innerText = ''; });
+            document.getElementById('car-status-line').innerText = 'Accelerating down the highway...';
+            let mult = 1.00;
+            const targetMult = parseFloat((1.2 + Math.random() * 2.4).toFixed(2));
+            const crashLane = Math.floor(Math.random() * 3);
+            const playerWins = crashLane !== selectedCarLane;
+
+            const timer = setInterval(() => {
+                mult = parseFloat((mult + 0.12).toFixed(2));
+                document.getElementById('car-mult-badge').innerText = mult.toFixed(2) + 'x';
+                if (mult >= targetMult) {
+                    clearInterval(timer);
+                    document.getElementById('car-hazard-' + crashLane).innerText = '🚧 BLOCK';
+                    if (playerWins) {
+                        document.getElementById('car-status-line').innerText = `Cleared Lane ${selectedCarLane + 1} at ${mult.toFixed(2)}x!`;
+                        finishMiniGameRound(stake, true, mult, `Lane ${selectedCarLane + 1} clear`);
+                    } else {
+                        document.getElementById('car-status-line').innerText = `Roadblock in Lane ${selectedCarLane + 1}!`;
+                        finishMiniGameRound(stake, false, 0, 'Hit roadblock');
+                    }
+                }
+            }, 130);
+        }
+
+        function runBanoRound(stake) {
+            let dist = 0;
+            const targetDist = [50, 95, 150, 220][Math.floor(Math.random() * 4)];
+            const won = targetDist >= 95;
+            const mult = targetDist >= 200 ? 4.0 : targetDist >= 120 ? 2.4 : 1.5;
+
+            const timer = setInterval(() => {
+                dist += 25;
+                const pct = Math.min(100, Math.round((dist / 220) * 100));
+                const curMult = dist >= 200 ? '4.0x' : dist >= 120 ? '2.4x' : dist >= 75 ? '1.5x' : '1.0x';
+                document.getElementById('bano-progress-bar').style.width = pct + '%';
+                document.getElementById('bano-runner').style.transform = `translateX(${Math.min(140, dist * 0.6)}px)`;
+                document.getElementById('bano-dist-badge').innerText = `${dist}m • ${curMult}`;
+
+                if (dist >= targetDist) {
+                    clearInterval(timer);
+                    document.getElementById('bano-status-line').innerText = won ? `Bano reached ${dist}m!` : `Bano tripped at ${dist}m!`;
+                    finishMiniGameRound(stake, won, mult, `Dash ${dist}m`);
+                }
+            }, 160);
+        }
+
+        function runSmGamesRound(stake) {
+            const syms = ['★', '◆', '♥', '7', '♣'];
+            let ticks = 0;
+            const timer = setInterval(() => {
+                ticks++;
+                document.getElementById('sm-reel-0').innerText = syms[Math.floor(Math.random() * syms.length)];
+                document.getElementById('sm-reel-1').innerText = syms[Math.floor(Math.random() * syms.length)];
+                document.getElementById('sm-reel-2').innerText = syms[Math.floor(Math.random() * syms.length)];
+
+                if (ticks >= 8) {
+                    clearInterval(timer);
+                    const r0 = syms[Math.floor(Math.random() * syms.length)];
+                    const r1 = Math.random() < 0.45 ? r0 : syms[Math.floor(Math.random() * syms.length)];
+                    const r2 = (r0 === r1 && Math.random() < 0.35) ? r0 : syms[Math.floor(Math.random() * syms.length)];
+
+                    document.getElementById('sm-reel-0').innerText = r0;
+                    document.getElementById('sm-reel-1').innerText = r1;
+                    document.getElementById('sm-reel-2').innerText = r2;
+
+                    if (r0 === r1 && r1 === r2) {
+                        document.getElementById('smgames-mult-badge').innerText = '5.00x';
+                        finishMiniGameRound(stake, true, 5.0, `Triple ${r0}`);
+                    } else if (r0 === r1 || r1 === r2 || r0 === r2) {
+                        document.getElementById('smgames-mult-badge').innerText = '1.80x';
+                        finishMiniGameRound(stake, true, 1.8, 'Pair match');
+                    } else {
+                        document.getElementById('smgames-mult-badge').innerText = '0.00x';
+                        finishMiniGameRound(stake, false, 0, 'No symbol match');
+                    }
+                }
+            }, 90);
+        }
+
+        function runSkyGameRound(stake) {
+            let alt = 1.00;
+            const peak = parseFloat((1.2 + Math.random() * 2.8).toFixed(2));
+            const stormAt = parseFloat((1.15 + Math.random() * 2.9).toFixed(2));
+            const won = peak >= stormAt;
+
+            const timer = setInterval(() => {
+                alt = parseFloat((alt + 0.15).toFixed(2));
+                document.getElementById('sky-mult-badge').innerText = alt.toFixed(2) + 'x';
+                document.getElementById('sky-altitude-label').innerText = alt.toFixed(2) + 'x';
+                document.getElementById('sky-craft').style.transform = `translateY(-${Math.min(28, (alt - 1) * 10)}px)`;
+
+                if (alt >= peak) {
+                    clearInterval(timer);
+                    document.getElementById('sky-status-line').innerText = won ? `Soared cleanly to ${alt.toFixed(2)}x!` : `Turbulence hit at ${alt.toFixed(2)}x!`;
+                    finishMiniGameRound(stake, won, alt, `Sky ${alt.toFixed(2)}x`);
+                }
+            }, 130);
+        }
+    </script>
+
+    <!-- ==================== FIREBASE CLOUD SYNC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDemoKeyForFXBET_ReplaceWithYourOwn",
+            authDomain: "fxbet-demo.firebaseapp.com",
+            projectId: "fxbet-demo",
+            storageBucket: "fxbet-demo.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef123456"
+        };
+
+        let db = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+        } catch (err) {
+            console.warn("Firebase offline/demo mode active:", err.message);
+        }
+
+        window.saveRegisteredUserToFirestore = async function (userObj) {
+            if (!db || !userObj || !userObj.id) return;
+            try {
+                await setDoc(doc(db, "users", userObj.id), {
+                    userId: userObj.id,
+                    balance: 0.00,
+                    freeBonus: 0,
+                    country: userObj.country || "Sri Lanka",
+                    currency: "LKR",
+                    createdAt: serverTimestamp()
+                }, { merge: true });
+            } catch (e) {}
+        };
+
+        window.syncUserBalanceToFirestore = async function (userId, newBalance) {
+            if (!db || !userId) return;
+            try {
+                await updateDoc(doc(db, "users", userId), {
+                    balance: Number(newBalance),
+                    freeBonus: 0,
+                    updatedAt: serverTimestamp()
+                });
+            } catch (e) {}
+        };
     </script>
 </body>
 </html>
