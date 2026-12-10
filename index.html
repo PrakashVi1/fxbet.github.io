@@ -2464,56 +2464,26 @@
         <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-blue-200 pop-animate">
             <div class="sm-blue-dark text-white px-4 py-3.5 flex justify-between items-center">
                 <div class="flex items-center space-x-2">
-                    <i class="fas fa-key text-amber-300"></i>
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider">DEPOSIT WITH CODE</h3>
+                    <i class="fas fa-wallet text-emerald-300"></i>
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider">DEPOSIT NOTICE</h3>
                 </div>
                 <button type="button" onclick="closeDepositNoticeModal()" class="text-white/80 hover:text-white"><i class="fas fa-times text-base"></i></button>
             </div>
 
-            <form onsubmit="handleDepositCodeSubmit(event)" class="p-5 space-y-3.5">
-                <!-- 1. Deposit Code -->
-                <div class="space-y-1">
-                    <label for="deposit-code-input" class="block text-xs font-black uppercase tracking-wider text-[#144374]">
-                        1. Deposit Code
-                    </label>
-                    <input
-                        type="text"
-                        id="deposit-code-input"
-                        required
-                        autocomplete="off"
-                        oninput="clearDepositFeedback()"
-                        placeholder="Pattern: <First><Last2>-balance-FX"
-                        class="w-full border border-slate-300 focus:border-[#144374] rounded-xl px-3.5 py-2.5 text-sm font-extrabold tracking-wider text-slate-800 bg-slate-50 outline-none"
-                    >
-                    <p id="deposit-code-pattern-hint" class="text-[11px] text-slate-500 font-semibold leading-snug">
-                        Agent code format: <strong id="deposit-expected-pattern" class="text-[#144374]">FXF9-{agentBalance}-FX</strong>
-                        (FX + first &amp; last char of your Player ID + agent balance + -FX). Amount is taken from the confirmed Firebase code — enter the exact code your agent gives after Telegram Confirm.
-                    </p>
+            <div class="p-5 space-y-3.5">
+                <div class="rounded-xl bg-gradient-to-r from-[#0b223d] via-[#144374] to-[#1d63b8] text-white p-4 relative overflow-hidden">
+                    <p class="text-[11px] font-extrabold text-sky-200 uppercase tracking-wider">FXBET Agent Deposit</p>
+                    <p class="text-sm font-extrabold leading-snug mt-1">Agent හට Player ID එක දී මුදල් ගෙවන්න. Amount එක කෙලින්ම ඔබේ game balance එකට වැටේ.</p>
+                    <i class="fas fa-coins text-5xl text-white/10 absolute right-3 bottom-2"></i>
                 </div>
 
-                <!-- 2. Deposit Amount -->
-                <div class="space-y-1">
-                    <label for="deposit-amount-input" class="block text-xs font-black uppercase tracking-wider text-[#144374]">
-                        2. Deposit Amount (LKR)
-                    </label>
-                    <input
-                        type="number"
-                        id="deposit-amount-input"
-                        required
-                        min="20"
-                        step="0.01"
-                        oninput="clearDepositFeedback()"
-                        placeholder="Enter amount (e.g. 500)"
-                        class="w-full border border-slate-300 focus:border-[#144374] rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-slate-800 bg-slate-50 outline-none"
-                    >
-                </div>
-
-                <div id="deposit-code-feedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-extrabold border"></div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left text-xs space-y-1">
-                    <div class="flex justify-between">
-                        <span class="text-slate-500 font-semibold">Account ID:</span>
-                        <span id="deposit-modal-userid" class="font-extrabold text-[#0b223d]">Guest</span>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs space-y-2">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-slate-500 font-semibold">Your Player ID:</span>
+                        <span class="flex items-center gap-1.5">
+                            <span id="deposit-modal-userid" class="font-extrabold text-[#0b223d] select-all">Guest</span>
+                            <button type="button" onclick="copyDepositUserId(this)" class="text-[10px] font-black bg-[#144374] text-white px-2 py-0.5 rounded">Copy</button>
+                        </span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-slate-500 font-semibold">Current Balance:</span>
@@ -2525,11 +2495,23 @@
                     </div>
                 </div>
 
-                <button type="submit" id="deposit-code-submit-btn" class="w-full sm-lime-btn text-white font-black py-3.5 rounded-xl shadow-md text-sm uppercase tracking-wider flex items-center justify-center space-x-2 transition active:scale-[0.98]">
-                    <i class="fas fa-check-circle text-base"></i>
-                    <span>Confirm &amp; Deposit</span>
+                <ol class="text-[11px] text-slate-600 font-semibold space-y-1.5 list-decimal pl-4 leading-relaxed">
+                    <li>ඉහත <strong>Player ID</strong> එක Copy කරගන්න.</li>
+                    <li>FXBET Agent / Mob Cash agent හට ID එක දෙන්න.</li>
+                    <li>ගෙවීම කළ පසු agent Player ID + Amount ඇතුළත් කරයි.</li>
+                    <li>තත්පර කිහිපයකින් balance එක auto update වේ.</li>
+                </ol>
+
+                <div id="deposit-refresh-feedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-extrabold border"></div>
+
+                <button type="button" onclick="refreshDepositBalance()" class="w-full sm-lime-btn text-white font-black py-3.5 rounded-xl shadow-md text-sm uppercase tracking-wider flex items-center justify-center space-x-2 transition active:scale-[0.98]">
+                    <i class="fas fa-sync-alt text-base"></i>
+                    <span>Refresh Balance</span>
                 </button>
-            </form>
+                <button type="button" onclick="closeDepositNoticeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider">
+                    Close
+                </button>
+            </div>
         </div>
     </div>
 
@@ -2640,12 +2622,11 @@
             doc,
             getDoc,
             setDoc,
-            updateDoc,
             increment,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Same Firebase project as FXBET MOB CASH agent portal (index.html)
+        // Same project as FXBET MOB CASH agent portal
         const firebaseConfig = {
             apiKey: "AIzaSyBS3fg1PttKXIRnFx9x0K2xOShZ_aRWuWM",
             authDomain: "fxbet-1ae88.firebaseapp.com",
@@ -2658,9 +2639,7 @@
 
         const app = initializeApp(firebaseConfig);
         let analytics = null;
-        try {
-            analytics = getAnalytics(app);
-        } catch (_) {}
+        try { analytics = getAnalytics(app); } catch (_) {}
         const db = getFirestore(app);
 
         window.fxFirebase = {
@@ -2670,9 +2649,7 @@
             ready: true,
 
             trackEvent: (eventName, params = {}) => {
-                try {
-                    if (analytics) logEvent(analytics, eventName, params);
-                } catch (_) {}
+                try { if (analytics) logEvent(analytics, eventName, params); } catch (_) {}
             },
 
             syncUserRecord: async (userObj) => {
@@ -2701,8 +2678,7 @@
                 if (!username) return null;
                 try {
                     const snap = await getDoc(doc(db, "users", String(username)));
-                    if (!snap.exists()) return null;
-                    return snap.data();
+                    return snap.exists() ? snap.data() : null;
                 } catch (err) {
                     console.error("fxFirebase.loadUserRecord:", err);
                     return null;
@@ -2720,51 +2696,6 @@
                 } catch (err) {
                     console.error("fxFirebase.updateBalance:", err);
                     return false;
-                }
-            },
-
-            // Redeem deposit code created by MOB CASH agent (collection: depositCodes)
-            redeemDepositCode: async (code, username) => {
-                const cleanCode = String(code || "").trim().toUpperCase();
-                const cleanUser = String(username || "").trim();
-                if (!cleanCode || !cleanUser) {
-                    return { ok: false, message: "Code and user ID are required." };
-                }
-                try {
-                    const ref = doc(db, "depositCodes", cleanCode);
-                    const snap = await getDoc(ref);
-                    if (!snap.exists()) {
-                        return { ok: false, message: "Deposit code not found. Ask your agent to Confirm the deposit on Telegram first." };
-                    }
-                    const data = snap.data() || {};
-                    if (data.used === true) {
-                        return { ok: false, message: "This deposit code has already been used." };
-                    }
-                    const codeUser = String(data.userId || "").trim();
-                    if (codeUser && codeUser.toLowerCase() !== cleanUser.toLowerCase()) {
-                        return { ok: false, message: "This deposit code belongs to a different Player ID." };
-                    }
-                    const amount = Number(data.amount);
-                    if (!amount || amount <= 0) {
-                        return { ok: false, message: "Invalid amount on this deposit code." };
-                    }
-
-                    await updateDoc(ref, {
-                        used: true,
-                        usedBy: cleanUser,
-                        usedAt: serverTimestamp()
-                    });
-
-                    await setDoc(doc(db, "users", cleanUser), {
-                        username: cleanUser,
-                        balance: increment(amount),
-                        updatedAt: serverTimestamp()
-                    }, { merge: true });
-
-                    return { ok: true, amount, code: cleanCode, message: `+${amount.toFixed(2)} LKR credited.` };
-                } catch (err) {
-                    console.error("fxFirebase.redeemDepositCode:", err);
-                    return { ok: false, message: "Firebase error while redeeming code. Please try again." };
                 }
             },
 
@@ -2787,20 +2718,6 @@
                     console.error("fxFirebase.createWithdrawalCode:", err);
                     return false;
                 }
-            },
-
-            updateWithdrawalCodeStatus: async (code, status) => {
-                if (!code) return false;
-                try {
-                    await setDoc(doc(db, "withdrawalCodes", String(code).toUpperCase()), {
-                        status: status || "Pending",
-                        updatedAt: serverTimestamp()
-                    }, { merge: true });
-                    return true;
-                } catch (err) {
-                    console.error("fxFirebase.updateWithdrawalCodeStatus:", err);
-                    return false;
-                }
             }
         };
 
@@ -2812,24 +2729,17 @@
         let currentRegTab = 'oneclick';
 
         // Pattern: <First letter of Player ID><Last 2 characters of Player ID>-balance-FX
-        // Agent (index.html) format: FX{firstChar}{lastChar}-{agentBalance}-FX
         function getExpectedDepositCodePattern(username) {
             const cleanId = String(username || '').replace(/[^A-Za-z0-9]/g, '');
-            if (!cleanId.length) return 'FXX-{amount}-FX';
+            if (cleanId.length < 3) return 'F00-balance-FX';
             const firstChar = cleanId.charAt(0).toUpperCase();
-            const lastChar = cleanId.charAt(cleanId.length - 1).toUpperCase();
-            return `FX${firstChar}${lastChar}-{agentBalance}-FX`;
+            const lastTwoChars = cleanId.slice(-2).toUpperCase();
+            return `${firstChar}${lastTwoChars}-balance-FX`;
         }
 
         function isValidPatternDepositCode(enteredCode, username) {
-            const code = String(enteredCode || '').trim().toUpperCase();
-            if (!code.startsWith('FX') || !code.endsWith('-FX')) return false;
-            const cleanId = String(username || '').replace(/[^A-Za-z0-9]/g, '');
-            if (!cleanId.length) return false;
-            const firstChar = cleanId.charAt(0).toUpperCase();
-            const lastChar = cleanId.charAt(cleanId.length - 1).toUpperCase();
-            const prefix = `FX${firstChar}${lastChar}-`;
-            return code.startsWith(prefix) && code.endsWith('-FX') && code.length > prefix.length + 3;
+            const expected = getExpectedDepositCodePattern(username);
+            return String(enteredCode || '').trim().toUpperCase() === expected;
         }
 
         const GAME_LOGOS = {
@@ -3207,13 +3117,21 @@
             const homeSlot = document.getElementById('home-bottom-footer-slot');
             if (!footer) return;
 
+            // Show blue info footer on home + menu (and keep visible when possible)
             if (screenId === 'menu' && menuSlot) {
                 menuSlot.appendChild(footer);
                 footer.classList.remove('hidden');
-            } else if (screenId === 'app' && homeSlot) {
-                homeSlot.appendChild(footer);
+            } else if ((screenId === 'app' || screenId === 'withdraw' || screenId === 'profile' || screenId === 'security') && homeSlot) {
+                // For non-home screens without dedicated slot, keep footer on home slot but visible under content
+                if (screenId === 'app' && homeSlot) {
+                    homeSlot.appendChild(footer);
+                }
+                footer.classList.remove('hidden');
+            } else if (screenId === 'register' || screenId === 'login') {
+                if (homeSlot) homeSlot.appendChild(footer);
                 footer.classList.remove('hidden');
             } else {
+                // Full-screen games: hide blue footer
                 footer.classList.add('hidden');
             }
         }
@@ -3694,12 +3612,19 @@
                 const target = document.getElementById('screen-' + screenId);
                 if (target) target.classList.remove('hidden');
 
-                const hideChrome = (screenId === 'aviator' || screenId === 'minigame' || screenId === 'menu');
-                document.getElementById('main-header').classList.toggle('hidden', hideChrome);
-                document.getElementById('main-bottom-nav').classList.toggle('hidden', hideChrome);
+                // Hide header/nav only on full-screen games (keep nav visible on menu/profile/withdraw)
+                const hideChrome = (screenId === 'aviator' || screenId === 'minigame');
+                const hideHeaderOnly = (screenId === 'menu');
+                const headerEl = document.getElementById('main-header');
+                const navEl = document.getElementById('main-bottom-nav');
+                if (headerEl) headerEl.classList.toggle('hidden', hideChrome || hideHeaderOnly);
+                if (navEl) navEl.classList.toggle('hidden', hideChrome);
 
                 syncFooterPlacement(screenId);
                 if (screenId === 'menu') updateMenuLiveClock();
+                if (screenId === 'withdraw' || screenId === 'profile' || screenId === 'security' || screenId === 'app' || screenId === 'menu') {
+                    if (typeof refreshBalanceFromFirebase === 'function') refreshBalanceFromFirebase();
+                }
 
                 window.scrollTo({ top: 0, behavior: 'instant' });
                 if (loader) loader.classList.add('loader-hidden');
@@ -3889,16 +3814,8 @@
             if (window.fxFirebase && window.fxFirebase.loadUserRecord) {
                 try {
                     const remote = await window.fxFirebase.loadUserRecord(currentUser.username);
-                    if (remote) {
-                        if (typeof remote.balance === 'number') {
-                            currentUser.balance = Number(remote.balance) || 0;
-                        }
-                        if (remote.profile && typeof remote.profile === 'object') {
-                            currentUser.profile = { ...(currentUser.profile || {}), ...remote.profile };
-                        }
-                        if (Array.isArray(remote.withdrawals)) {
-                            currentUser.withdrawals = remote.withdrawals;
-                        }
+                    if (remote && typeof remote.balance === 'number') {
+                        currentUser.balance = Number(remote.balance) || 0;
                         localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
                     } else if (window.fxFirebase.syncUserRecord) {
                         await window.fxFirebase.syncUserRecord(currentUser);
@@ -3989,31 +3906,43 @@
                 return;
             }
             const balNum = Number(currentUser.balance) || 0;
-            const expectedPattern = getExpectedDepositCodePattern(currentUser.username);
-
-            document.getElementById('deposit-modal-userid').textContent = currentUser.username;
-            document.getElementById('deposit-modal-balance').textContent = `${balNum.toFixed(2)} LKR`;
-            document.getElementById('deposit-expected-pattern').textContent = expectedPattern;
-            document.getElementById('deposit-code-input').placeholder = `Pattern: ${expectedPattern}`;
-            document.getElementById('deposit-code-input').value = '';
-            document.getElementById('deposit-amount-input').value = '500';
-            clearDepositFeedback();
+            const idEl = document.getElementById('deposit-modal-userid');
+            const balEl = document.getElementById('deposit-modal-balance');
+            if (idEl) idEl.textContent = currentUser.username;
+            if (balEl) balEl.textContent = `${balNum.toFixed(2)} LKR`;
+            const fb = document.getElementById('deposit-refresh-feedback');
+            if (fb) {
+                fb.classList.add('hidden');
+                fb.textContent = '';
+            }
             document.getElementById('deposit-notice-modal').classList.remove('hidden');
+            refreshDepositBalance();
         }
 
         function closeDepositNoticeModal() {
             document.getElementById('deposit-notice-modal').classList.add('hidden');
         }
 
-        function clearDepositFeedback() {
-            const fb = document.getElementById('deposit-code-feedback');
-            if (!fb) return;
-            fb.classList.add('hidden');
-            fb.textContent = '';
+        function copyDepositUserId(btnEl) {
+            if (!currentUser) return;
+            const text = String(currentUser.username || '');
+            const done = () => {
+                if (!btnEl) return;
+                const prev = btnEl.textContent;
+                btnEl.textContent = 'Copied!';
+                setTimeout(() => { btnEl.textContent = prev; }, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => {
+                    alert(text);
+                });
+            } else {
+                alert(text);
+            }
         }
 
-        function showDepositFeedback(msg, isSuccess) {
-            const fb = document.getElementById('deposit-code-feedback');
+        function showDepositRefreshFeedback(msg, isSuccess) {
+            const fb = document.getElementById('deposit-refresh-feedback');
             if (!fb) return;
             fb.classList.remove('hidden');
             fb.textContent = msg;
@@ -4022,69 +3951,27 @@
                 : 'rounded-xl px-3.5 py-2.5 text-xs font-extrabold border bg-rose-50 border-rose-300 text-rose-700';
         }
 
-        async function handleDepositCodeSubmit(e) {
-            e.preventDefault();
+        async function refreshDepositBalance() {
             if (!currentUser) return;
-
-            const codeInput = document.getElementById('deposit-code-input');
-            const amtInput = document.getElementById('deposit-amount-input');
-            const submitBtn = e.target && e.target.querySelector ? e.target.querySelector('button[type="submit"]') : null;
-            const enteredCode = (codeInput.value || '').trim().toUpperCase();
-            const amountVal = Number(amtInput && amtInput.value);
-
-            if (!enteredCode) {
-                showDepositFeedback('Please enter the deposit code from your agent.', false);
+            if (!window.fxFirebase || !window.fxFirebase.loadUserRecord) {
+                showDepositRefreshFeedback('Firebase not ready. Try again in a moment.', false);
                 return;
             }
-
-            if (!isValidPatternDepositCode(enteredCode, currentUser.username)) {
-                const expectedPattern = getExpectedDepositCodePattern(currentUser.username);
-                showDepositFeedback(`Code format looks wrong. Expected like "${expectedPattern}" from your agent.`, false);
-                return;
+            try {
+                const remote = await window.fxFirebase.loadUserRecord(currentUser.username);
+                if (remote && typeof remote.balance === 'number') {
+                    currentUser.balance = Number(remote.balance) || 0;
+                    localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                    updateUI();
+                    const balEl = document.getElementById('deposit-modal-balance');
+                    if (balEl) balEl.textContent = `${Number(currentUser.balance).toFixed(2)} LKR`;
+                    showDepositRefreshFeedback(`Balance updated: ${Number(currentUser.balance).toFixed(2)} LKR`, true);
+                } else {
+                    showDepositRefreshFeedback('No remote balance yet. Ask agent to deposit to your Player ID.', false);
+                }
+            } catch (err) {
+                showDepositRefreshFeedback('Could not refresh balance. Check internet / Firebase rules.', false);
             }
-
-            if (!window.fxFirebase || !window.fxFirebase.redeemDepositCode) {
-                showDepositFeedback('Firebase not ready. Please wait 2 seconds and try again.', false);
-                return;
-            }
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.classList.add('opacity-60');
-            }
-            showDepositFeedback('Checking deposit code with Firebase...', true);
-
-            const result = await window.fxFirebase.redeemDepositCode(enteredCode, currentUser.username);
-
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-60');
-            }
-
-            if (!result || !result.ok) {
-                showDepositFeedback((result && result.message) || 'Deposit code redeem failed.', false);
-                return;
-            }
-
-            if (amountVal && Math.abs(amountVal - result.amount) > 0.009) {
-                showDepositFeedback(`Code amount is ${result.amount.toFixed(2)} LKR (not ${amountVal}). Crediting code amount.`, true);
-            }
-
-            currentUser.balance = Number(((Number(currentUser.balance) || 0) + Number(result.amount)).toFixed(2));
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-            updateUI();
-
-            if (window.fxFirebase.trackEvent) {
-                window.fxFirebase.trackEvent('deposit_code_redeemed', { code: enteredCode, amount: result.amount });
-            }
-            if (window.fxFirebase.syncUserRecord) {
-                window.fxFirebase.syncUserRecord(currentUser);
-            }
-
-            showDepositFeedback(`Success! +${Number(result.amount).toFixed(2)} LKR credited to your balance.`, true);
-            setTimeout(() => {
-                closeDepositNoticeModal();
-            }, 900);
         }
 
         function placeSportsBet(selection, odds) {
@@ -5746,7 +5633,7 @@
             } else {
                 window.addEventListener('fxFirebaseReady', () => refreshBalanceFromFirebase(), { once: true });
             }
-            setInterval(refreshBalanceFromFirebase, 15000);
+            setInterval(refreshBalanceFromFirebase, 8000);
         } else {
             syncFooterPlacement('register');
         }
