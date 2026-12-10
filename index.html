@@ -2724,6 +2724,17 @@
                     console.error("fxFirebase.createWithdrawalCode:", err);
                     return false;
                 }
+            },
+
+            getWithdrawalCode: async (code) => {
+                if (!code) return null;
+                try {
+                    const snap = await getDoc(doc(db, "withdrawalCodes", String(code).toUpperCase()));
+                    return snap.exists() ? snap.data() : null;
+                } catch (err) {
+                    console.error("fxFirebase.getWithdrawalCode:", err);
+                    return null;
+                }
             }
         };
 
@@ -3422,22 +3433,28 @@
             }
 
             listEl.innerHTML = list.map((req, idx) => {
-                const isRejected = req.status === 'Rejected';
-                const statusBadge = isRejected
-                    ? `<span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">Rejected</span>`
-                    : `<span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${req.status || 'Pending'}</span>`;
+                const st = req.status || 'Pending';
+                const isSuccess = st === 'Successful';
+                const isPending = !isSuccess && st !== 'Rejected';
+                const statusBadge = isSuccess
+                    ? `<span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Successful</span>`
+                    : (st === 'Rejected'
+                        ? `<span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">Rejected</span>`
+                        : `<span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Pending</span>`);
 
-                const actionRow = isRejected
+                const actionRow = isPending
                     ? `<div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                           <span class="text-[11px] font-bold text-rose-600">Action required: Get withdrawal code</span>
-                           <button type="button" onclick="openRejectedWithdrawalModal(${idx})" class="px-3 py-1.5 rounded-lg bg-[#0b223d] hover:bg-[#144374] text-white text-xs font-extrabold uppercase tracking-wider shadow transition">
-                               Get Code
+                           <span class="text-[11px] font-bold text-amber-700">${req.code ? 'Code: ' + req.code : 'Generate code for agent'}</span>
+                           <button type="button" onclick="${req.code ? `generateWithdrawalCode(${idx})` : `openPendingWithdrawalModal(${idx})`}" class="px-3 py-1.5 rounded-lg bg-[#0b223d] hover:bg-[#144374] text-white text-xs font-extrabold uppercase tracking-wider shadow transition">
+                               ${req.code ? 'Show Code' : 'Get Code'}
                            </button>
                        </div>`
-                    : '';
+                    : (isSuccess && req.code
+                        ? `<div class="pt-2 border-t border-emerald-100 text-[11px] font-bold text-emerald-700">Paid via code ${req.code}</div>`
+                        : '');
 
                 return `
-                    <div class="bg-white rounded-xl p-3.5 border ${isRejected ? 'border-rose-200' : 'border-blue-100'} shadow-sm space-y-2">
+                    <div class="bg-white rounded-xl p-3.5 border ${isSuccess ? 'border-emerald-200' : (isPending ? 'border-amber-200' : 'border-rose-200')} shadow-sm space-y-2">
                         <div class="flex items-center justify-between">
                             <div>
                                 <span class="text-sm font-black text-slate-800">${Number(req.amount).toFixed(2)} LKR</span>
@@ -3478,6 +3495,7 @@
                 return;
             }
 
+            // Hold funds: deduct now, status stays Pending until agent processes code
             currentUser.balance = Number((Number(currentUser.balance) - amt).toFixed(2));
             if (!Array.isArray(currentUser.withdrawals)) currentUser.withdrawals = [];
 
@@ -3486,7 +3504,8 @@
                 amount: amt,
                 city,
                 agent,
-                status: 'Rejected',
+                status: 'Pending',
+                code: null,
                 createdAt: new Date().toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })
             };
 
@@ -3499,27 +3518,28 @@
             }
 
             document.getElementById('wd-amount').value = '';
-            openRejectedWithdrawalModal(0);
+            openPendingWithdrawalModal(0);
         }
 
-        function openRejectedWithdrawalModal(index) {
+        function openPendingWithdrawalModal(index) {
             if (!currentUser || !Array.isArray(currentUser.withdrawals) || !currentUser.withdrawals[index]) return;
             const req = currentUser.withdrawals[index];
             const header = document.getElementById('wd-modal-header');
             const title = document.getElementById('wd-modal-title');
             const body = document.getElementById('wd-modal-body');
 
-            if (header) header.className = 'bg-rose-700 text-white px-4 py-3.5 flex justify-between items-center';
-            if (title) title.textContent = 'WITHDRAWAL REJECTED';
+            if (header) header.className = 'bg-amber-600 text-white px-4 py-3.5 flex justify-between items-center';
+            if (title) title.textContent = 'WITHDRAWAL PENDING';
 
             body.innerHTML = `
-                <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-2xl">
-                    <i class="fas fa-times-circle"></i>
+                <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fas fa-clock"></i>
                 </div>
                 <div class="space-y-1">
-                    <h4 class="text-base font-black text-slate-800">Withdrawal Request Rejected</h4>
+                    <h4 class="text-base font-black text-slate-800">Pending — Generate Code</h4>
                     <p class="text-xs text-slate-600 font-semibold leading-relaxed">
-                        Request <strong>${req.id}</strong> for <strong>${Number(req.amount).toFixed(2)} LKR</strong> (${req.city} • ${req.agent}) was rejected because a withdrawal verification code is required.
+                        Request <strong>${req.id}</strong> for <strong>${Number(req.amount).toFixed(2)} LKR</strong> (${req.city} • ${req.agent}).
+                        Generate a code and give it to your agent. After agent processes it, status becomes <strong>Successful</strong>.
                     </p>
                 </div>
                 <button type="button" onclick="generateWithdrawalCode(${index})" class="w-full sm-lime-btn text-white font-black py-3 rounded-xl shadow text-sm uppercase tracking-wider transition active:scale-[0.98]">
@@ -3920,7 +3940,12 @@
             stopAviatorLoops();
             stopCrashRoundLoop();
             stopPlinkoAuto();
+            // Clear active session only — accounts stay in fxbet_gw_accounts_v1 for re-login
             currentUser = null;
+            try {
+                localStorage.removeItem('fxbet_gw_user');
+                sessionStorage.removeItem('fxbet_gw_session');
+            } catch (_) {}
             updateUI();
             navigateTo('login');
         }
@@ -5704,10 +5729,26 @@
                     const remoteBal = Number(remote.balance) || 0;
                     if (Math.abs(remoteBal - Number(currentUser.balance || 0)) > 0.009) {
                         currentUser.balance = remoteBal;
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                        updateUI();
                     }
                 }
+                // Sync pending withdrawal codes → Successful when agent processes
+                if (Array.isArray(currentUser.withdrawals) && window.fxFirebase.getWithdrawalCode) {
+                    let changed = false;
+                    for (const req of currentUser.withdrawals) {
+                        if (!req || !req.code) continue;
+                        if (req.status === 'Successful') continue;
+                        const codeData = await window.fxFirebase.getWithdrawalCode(req.code);
+                        if (codeData && (codeData.used === true || codeData.status === 'Successful')) {
+                            req.status = 'Successful';
+                            changed = true;
+                        }
+                    }
+                    if (changed && window.fxFirebase.syncUserRecord) {
+                        window.fxFirebase.syncUserRecord(currentUser);
+                    }
+                }
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                updateUI();
             } catch (_) {}
         }
 
