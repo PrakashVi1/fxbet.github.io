@@ -345,7 +345,7 @@
             <div class="rounded-xl overflow-hidden shadow-md bg-gradient-to-r from-[#0b223d] via-[#144374] to-[#1d63b8] text-white p-5 relative">
                 <div class="relative z-10 w-4/5">
                     <p class="text-xs font-extrabold text-sky-200 uppercase tracking-wider">FXBET ACCOUNT</p>
-                    <h2 class="text-base font-extrabold leading-snug mt-1">START WITH 0.00 LKR BALANCE &amp; DEPOSIT VIA CODE</h2>
+                    <h2 class="text-base font-extrabold leading-snug mt-1">START WITH 0.00 LKR BALANCE &amp; DEPOSIT VIA AGENT</h2>
                 </div>
                 <i class="fas fa-wallet text-6xl text-white/15 absolute right-4 bottom-3"></i>
             </div>
@@ -417,6 +417,7 @@
                 </button>
             </form>
         </div>
+        <div id="register-bottom-footer-slot" class="pt-2 pb-24"></div>
     </section>
 
     <!-- ==================== LOGIN SCREEN ==================== -->
@@ -483,6 +484,7 @@
                 </div>
             </form>
         </div>
+        <div id="login-bottom-footer-slot" class="pt-2 pb-24"></div>
     </section>
 
     <!-- ==================== MAIN SPORTS HOME SCREEN ==================== -->
@@ -2543,10 +2545,14 @@
                 <div id="captcha-ball" style="left: 72%;" class="w-7 h-7 rounded-full bg-white border-2 border-slate-800 shadow-md flex items-center justify-center absolute bottom-3 transition-all duration-75"><i class="fas fa-futbol text-xs text-slate-900"></i></div>
             </div>
             <div class="mt-3.5 relative bg-slate-100 border border-slate-200 rounded-xl h-11 flex items-center px-1">
-                <input id="captcha-slider" type="range" min="0" max="100" value="72" oninput="moveBall(this.value)" onchange="checkGoal(this.value)" class="w-full cursor-pointer opacity-0 h-11 absolute inset-0 z-10">
+                <input id="captcha-slider" type="range" min="0" max="100" value="72" oninput="moveBall(this.value)" class="w-full cursor-pointer opacity-0 h-11 absolute inset-0 z-10">
                 <div id="slider-thumb" style="left: 68%;" class="w-11 h-9 bg-[#144374] text-white rounded-lg flex items-center justify-center shadow text-xs font-bold pointer-events-none transition-all duration-75"><i class="fas fa-arrows-alt-h"></i></div>
-                <span class="text-xs text-slate-400 mx-auto pointer-events-none">Slide ball into the goal (35 - 55)</span>
+                <span class="text-xs text-slate-400 mx-auto pointer-events-none">Slide ball into the goal zone</span>
             </div>
+            <button type="button" onclick="confirmCaptchaGoal()" class="mt-3.5 w-full sm-lime-btn text-white font-extrabold py-3 rounded-xl text-sm uppercase tracking-wider shadow">
+                Confirm &amp; Create Account
+            </button>
+            <p id="captcha-error" class="hidden mt-2 text-center text-xs font-bold text-rose-600">Move the ball near the goal, then press Confirm.</p>
         </div>
     </div>
 
@@ -3115,23 +3121,26 @@
             const footer = document.getElementById('xbet-bottom-footer');
             const menuSlot = document.getElementById('menu-bottom-footer-slot');
             const homeSlot = document.getElementById('home-bottom-footer-slot');
+            const regSlot = document.getElementById('register-bottom-footer-slot');
+            const loginSlot = document.getElementById('login-bottom-footer-slot');
             if (!footer) return;
 
-            // Show blue info footer on home + menu (and keep visible when possible)
             if (screenId === 'menu' && menuSlot) {
                 menuSlot.appendChild(footer);
                 footer.classList.remove('hidden');
-            } else if ((screenId === 'app' || screenId === 'withdraw' || screenId === 'profile' || screenId === 'security') && homeSlot) {
-                // For non-home screens without dedicated slot, keep footer on home slot but visible under content
-                if (screenId === 'app' && homeSlot) {
-                    homeSlot.appendChild(footer);
-                }
+            } else if (screenId === 'app' && homeSlot) {
+                homeSlot.appendChild(footer);
                 footer.classList.remove('hidden');
-            } else if (screenId === 'register' || screenId === 'login') {
-                if (homeSlot) homeSlot.appendChild(footer);
+            } else if (screenId === 'register' && regSlot) {
+                regSlot.appendChild(footer);
+                footer.classList.remove('hidden');
+            } else if (screenId === 'login' && loginSlot) {
+                loginSlot.appendChild(footer);
+                footer.classList.remove('hidden');
+            } else if ((screenId === 'withdraw' || screenId === 'profile' || screenId === 'security') && homeSlot) {
+                homeSlot.appendChild(footer);
                 footer.classList.remove('hidden');
             } else {
-                // Full-screen games: hide blue footer
                 footer.classList.add('hidden');
             }
         }
@@ -3659,15 +3668,76 @@
         }
 
         function checkGoal(val) {
-            const pos = Number(val);
-            if (pos >= 35 && pos <= 55) {
+            // Kept for compatibility; use Confirm button
+            confirmCaptchaGoal();
+        }
+
+        function confirmCaptchaGoal() {
+            const slider = document.getElementById('captcha-slider');
+            const pos = Number(slider ? slider.value : 0);
+            const err = document.getElementById('captcha-error');
+            // Wider goal zone for mobile usability
+            if (pos >= 25 && pos <= 65) {
+                if (err) err.classList.add('hidden');
                 closeCaptchaModal();
                 completeRegistration();
             } else {
+                if (err) err.classList.remove('hidden');
                 setTimeout(() => {
-                    document.getElementById('captcha-slider').value = 72;
-                    moveBall(72);
-                }, 250);
+                    if (slider) slider.value = 45;
+                    moveBall(45);
+                }, 200);
+            }
+        }
+
+        function saveAccountToLocalDB(userObj) {
+            try {
+                const key = 'fxbet_gw_accounts_v1';
+                const db = JSON.parse(localStorage.getItem(key) || '{}') || {};
+                db[String(userObj.username).toLowerCase()] = userObj;
+                if (userObj.profile && userObj.profile.email) {
+                    db['email:' + String(userObj.profile.email).toLowerCase()] = userObj.username;
+                }
+                if (userObj.profile && userObj.profile.phone) {
+                    db['phone:' + String(userObj.profile.phone).replace(/\s+/g, '')] = userObj.username;
+                }
+                localStorage.setItem(key, JSON.stringify(db));
+            } catch (_) {}
+            localStorage.setItem('fxbet_gw_user', JSON.stringify(userObj));
+        }
+
+        function findLocalAccount(loginId, password) {
+            try {
+                const key = 'fxbet_gw_accounts_v1';
+                const db = JSON.parse(localStorage.getItem(key) || '{}') || {};
+                const id = String(loginId || '').trim();
+                let username = null;
+                if (db[id.toLowerCase()] && db[id.toLowerCase()].username) {
+                    username = db[id.toLowerCase()].username;
+                } else if (db['email:' + id.toLowerCase()]) {
+                    username = db['email:' + id.toLowerCase()];
+                } else if (db['phone:' + id.replace(/\s+/g, '')]) {
+                    username = db['phone:' + id.replace(/\s+/g, '')];
+                }
+                // Also check active session user
+                const active = JSON.parse(localStorage.getItem('fxbet_gw_user') || 'null');
+                if (!username && active && active.username) {
+                    const p = active.profile || {};
+                    const match =
+                        id.toLowerCase() === String(active.username).toLowerCase() ||
+                        (p.email && id.toLowerCase() === String(p.email).toLowerCase()) ||
+                        (p.phone && id.replace(/\s+/g, '') === String(p.phone).replace(/\s+/g, ''));
+                    if (match) username = active.username;
+                }
+                if (!username) return null;
+                const user = (db[String(username).toLowerCase()] && db[String(username).toLowerCase()].username)
+                    ? db[String(username).toLowerCase()]
+                    : (active && String(active.username).toLowerCase() === String(username).toLowerCase() ? active : null);
+                if (!user) return null;
+                if (String(user.password) !== String(password)) return null;
+                return user;
+            } catch (_) {
+                return null;
             }
         }
 
@@ -3693,10 +3763,10 @@
                 security: { password30: true, question: false, twofa: false, phoneLinked: false, linkedPhoneNumber: '', emailLogin: false },
                 withdrawals: []
             };
-            localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+            saveAccountToLocalDB(currentUser);
             if (window.fxFirebase) {
-                window.fxFirebase.trackEvent('sign_up', { method: currentRegTab, currency });
-                window.fxFirebase.syncUserRecord(currentUser);
+                if (window.fxFirebase.trackEvent) window.fxFirebase.trackEvent('sign_up', { method: currentRegTab, currency });
+                if (window.fxFirebase.syncUserRecord) window.fxFirebase.syncUserRecord(currentUser);
             }
 
             document.getElementById('modal-username').textContent = randomId;
@@ -3785,28 +3855,43 @@
             e.preventDefault();
             const enteredId = document.getElementById('login-id').value.trim();
             const enteredPass = document.getElementById('login-pass').value;
-            const savedUser = JSON.parse(localStorage.getItem('fxbet_gw_user'));
 
-            if (!savedUser || !savedUser.username || !savedUser.password) {
-                showLoginError('No registered account found. Please register first to get your ID and password.');
+            if (!enteredId || !enteredPass) {
+                showLoginError('Please enter Username/ID and Password.');
                 return;
             }
 
-            const p = savedUser.profile || {};
-            const idMatches =
-                enteredId.toLowerCase() === String(savedUser.username).toLowerCase() ||
-                (p.email && enteredId.toLowerCase() === String(p.email).toLowerCase()) ||
-                (p.phone && enteredId.replace(/\s+/g, '') === String(p.phone).replace(/\s+/g, ''));
+            // 1) Local multi-account DB
+            let matched = findLocalAccount(enteredId, enteredPass);
 
-            const passMatches = enteredPass === savedUser.password;
+            // 2) Firebase fallback by username
+            if (!matched && window.fxFirebase && window.fxFirebase.loadUserRecord) {
+                try {
+                    const remote = await window.fxFirebase.loadUserRecord(enteredId);
+                    if (remote && remote.username && String(remote.password || '') === String(enteredPass)) {
+                        matched = {
+                            username: remote.username,
+                            password: remote.password,
+                            country: remote.country || 'Sri Lanka',
+                            currency: remote.currency || 'LKR',
+                            balance: Number(remote.balance || 0),
+                            regDate: remote.regDate || '',
+                            profile: remote.profile || {},
+                            security: remote.security || { password30: true, question: false, twofa: false, phoneLinked: false, linkedPhoneNumber: '', emailLogin: false },
+                            withdrawals: remote.withdrawals || []
+                        };
+                        saveAccountToLocalDB(matched);
+                    }
+                } catch (_) {}
+            }
 
-            if (!idMatches || !passMatches) {
-                showLoginError('Invalid Username/ID or Password. Please check your registered credentials.');
+            if (!matched) {
+                showLoginError('Invalid Username/ID or Password. Register first, then use the ID & password shown.');
                 return;
             }
 
             clearLoginError();
-            currentUser = savedUser;
+            currentUser = matched;
             if (typeof currentUser.balance !== 'number') {
                 currentUser.balance = Number(currentUser.balance) || 0.00;
             }
@@ -3816,15 +3901,16 @@
                     const remote = await window.fxFirebase.loadUserRecord(currentUser.username);
                     if (remote && typeof remote.balance === 'number') {
                         currentUser.balance = Number(remote.balance) || 0;
-                        localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
-                    } else if (window.fxFirebase.syncUserRecord) {
-                        await window.fxFirebase.syncUserRecord(currentUser);
                     }
                 } catch (_) {}
             }
 
+            saveAccountToLocalDB(currentUser);
             if (window.fxFirebase && window.fxFirebase.trackEvent) {
                 window.fxFirebase.trackEvent('login', { method: 'credentials' });
+            }
+            if (window.fxFirebase && window.fxFirebase.syncUserRecord) {
+                window.fxFirebase.syncUserRecord(currentUser);
             }
             updateUI();
             navigateTo('app');
