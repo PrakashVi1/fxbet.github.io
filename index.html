@@ -2023,6 +2023,10 @@
                 </div>
             </div>
 
+            <div id="withdraw-wager-banner" class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900">
+                Playthrough (1:1): remaining <span id="withdraw-wager-left">0.00</span> LKR must be wagered before withdraw.
+            </div>
+
             <form id="withdraw-form" onsubmit="handleWithdrawalSubmit(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-blue-200 space-y-3.5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <h3 class="text-sm font-black text-[#0b223d] uppercase tracking-wide">New Withdrawal Request</h3>
@@ -2671,6 +2675,9 @@
                         security: userObj.security || {},
                         withdrawals: userObj.withdrawals || [],
                         regDate: userObj.regDate || "",
+                        wagerRequired: Number(userObj.wagerRequired || 0),
+                        wageredAmount: Number(userObj.wageredAmount || 0),
+                        totalDeposited: Number(userObj.totalDeposited || 0),
                         updatedAt: serverTimestamp()
                     }, { merge: true });
                     return true;
@@ -2772,9 +2779,16 @@
         };
 
         let currentUser = JSON.parse(localStorage.getItem('fxbet_gw_user')) || null;
-        if (currentUser && typeof currentUser.balance !== 'number') {
-            currentUser.balance = Number(currentUser.balance) || 0.00;
+        if (currentUser) {
+            if (typeof currentUser.balance !== 'number') {
+                currentUser.balance = Number(currentUser.balance) || 0.00;
+            }
+            if (typeof currentUser.wagerRequired !== 'number') currentUser.wagerRequired = Number(currentUser.wagerRequired) || 0;
+            if (typeof currentUser.wageredAmount !== 'number') currentUser.wageredAmount = Number(currentUser.wageredAmount) || 0;
+            if (typeof currentUser.totalDeposited !== 'number') currentUser.totalDeposited = Number(currentUser.totalDeposited) || 0;
         }
+        const WAGER_MULTIPLIER = 1.0; // 1:1 playthrough — deposit amount must be wagered before withdraw
+        let lastLocalBalanceWriteAt = 0;
 
         let myAviatorHistory = JSON.parse(localStorage.getItem('fxbet_my_aviator_history')) || [];
         let myCrashHistory = JSON.parse(localStorage.getItem('fxbet_my_crash_history')) || [];
@@ -2994,6 +3008,7 @@
 
             u7IsRolling = true;
             currentUser.balance = Number((Number(currentUser.balance) - stake).toFixed(2));
+            persistBalance({ wagerStake: stake });
             updateUI();
 
             const d1El = document.getElementById('u7-die-1');
@@ -3052,6 +3067,7 @@
                 if (myAviatorHistory.length > 30) myAviatorHistory.pop();
                 localStorage.setItem('fxbet_my_aviator_history', JSON.stringify(myAviatorHistory));
 
+                persistBalance();
                 updateUI();
                 u7IsRolling = false;
             }, 850);
@@ -3394,6 +3410,19 @@
             const bal = Number(currentUser.balance || 0);
             const topBal = document.getElementById('withdraw-top-bal');
             if (topBal) topBal.textContent = `${bal.toFixed(2)} LKR`;
+            ensureWagerFields(currentUser);
+            const wLeft = getWagerRemaining();
+            const wEl = document.getElementById('withdraw-wager-left');
+            if (wEl) wEl.textContent = wLeft.toFixed(2);
+            const wBanner = document.getElementById('withdraw-wager-banner');
+            if (wBanner) {
+                if (wLeft > 0.009) {
+                    wBanner.className = 'rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900';
+                } else {
+                    wBanner.className = 'rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800';
+                    if (wEl) wEl.textContent = '0.00';
+                }
+            }
 
             const profileComplete = isPersonalProfileComplete(currentUser);
             const alertBox = document.getElementById('withdraw-profile-alert');
@@ -3495,8 +3524,16 @@
                 return;
             }
 
+            ensureWagerFields(currentUser);
+            const wagerLeft = getWagerRemaining();
+            if (wagerLeft > 0.009) {
+                showNotFoundCard('Playthrough required: wager ' + wagerLeft.toFixed(2) + ' LKR more before withdraw (1:1 on deposits)');
+                return;
+            }
+
             // Hold funds: deduct now, status stays Pending until agent processes code
             currentUser.balance = Number((Number(currentUser.balance) - amt).toFixed(2));
+            persistBalance();
             if (!Array.isArray(currentUser.withdrawals)) currentUser.withdrawals = [];
 
             const reqObj = {
@@ -3761,6 +3798,55 @@
             }
         }
 
+
+        function ensureWagerFields(user) {
+            if (!user) return;
+            if (typeof user.wagerRequired !== 'number') user.wagerRequired = Number(user.wagerRequired) || 0;
+            if (typeof user.wageredAmount !== 'number') user.wageredAmount = Number(user.wageredAmount) || 0;
+            if (typeof user.totalDeposited !== 'number') user.totalDeposited = Number(user.totalDeposited) || 0;
+        }
+
+        /** Persist balance + wager stats to localStorage and Firebase so refresh cannot wipe wins/losses */
+        function persistBalance(opts = {}) {
+            if (!currentUser) return;
+            ensureWagerFields(currentUser);
+            currentUser.balance = Number((Number(currentUser.balance) || 0).toFixed(2));
+            if (opts.wagerStake && opts.wagerStake > 0) {
+                currentUser.wageredAmount = Number((Number(currentUser.wageredAmount) + Number(opts.wagerStake)).toFixed(2));
+            }
+            lastLocalBalanceWriteAt = Date.now();
+            try {
+                localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
+                const key = 'fxbet_gw_accounts_v1';
+                const db = JSON.parse(localStorage.getItem(key) || '{}') || {};
+                db[String(currentUser.username).toLowerCase()] = currentUser;
+                localStorage.setItem(key, JSON.stringify(db));
+            } catch (_) {}
+            if (window.fxFirebase && window.fxFirebase.syncUserRecord) {
+                window.fxFirebase.syncUserRecord({
+                    ...currentUser,
+                    balance: currentUser.balance,
+                    wagerRequired: currentUser.wagerRequired,
+                    wageredAmount: currentUser.wageredAmount,
+                    totalDeposited: currentUser.totalDeposited
+                });
+            }
+        }
+
+        function getWagerRemaining() {
+            if (!currentUser) return 0;
+            ensureWagerFields(currentUser);
+            return Math.max(0, Number((Number(currentUser.wagerRequired) - Number(currentUser.wageredAmount)).toFixed(2)));
+        }
+
+        function canWithdrawAmount(amt) {
+            if (!currentUser) return false;
+            ensureWagerFields(currentUser);
+            const remaining = getWagerRemaining();
+            if (remaining > 0.009) return false;
+            return Number(amt) <= Number(currentUser.balance || 0);
+        }
+
         function completeRegistration() {
             const country = document.getElementById('reg-country').value;
             const currency = document.getElementById('reg-currency').value;
@@ -3781,7 +3867,10 @@
                 regDate: new Date().toLocaleDateString('en-GB'),
                 profile: { phone, email, firstName: '', lastName: '', locked: false },
                 security: { password30: true, question: false, twofa: false, phoneLinked: false, linkedPhoneNumber: '', emailLogin: false },
-                withdrawals: []
+                withdrawals: [],
+                wagerRequired: 0,
+                wageredAmount: 0,
+                totalDeposited: 0
             };
             saveAccountToLocalDB(currentUser);
             if (window.fxFirebase) {
@@ -4071,12 +4160,29 @@
             try {
                 const remote = await window.fxFirebase.loadUserRecord(currentUser.username);
                 if (remote && typeof remote.balance === 'number') {
-                    currentUser.balance = Number(remote.balance) || 0;
+                    ensureWagerFields(currentUser);
+                    const remoteBal = Number(remote.balance) || 0;
+                    const localBal = Number(currentUser.balance) || 0;
+                    if (remoteBal > localBal + 0.009) {
+                        const depositAmt = Number((remoteBal - localBal).toFixed(2));
+                        currentUser.balance = remoteBal;
+                        currentUser.totalDeposited = Number((Number(currentUser.totalDeposited) + depositAmt).toFixed(2));
+                        currentUser.wagerRequired = Number((Number(currentUser.wagerRequired) + depositAmt * WAGER_MULTIPLIER).toFixed(2));
+                        showDepositRefreshFeedback(`Deposit +${depositAmt.toFixed(2)} LKR applied. Wager ${getWagerRemaining().toFixed(2)} LKR before withdraw (1:1).`, true);
+                    } else if (remoteBal < localBal - 0.009) {
+                        // Keep local game balance; push to Firebase
+                        if (window.fxFirebase.syncUserRecord) window.fxFirebase.syncUserRecord(currentUser);
+                        showDepositRefreshFeedback(`Balance: ${localBal.toFixed(2)} LKR (synced from games)`, true);
+                    } else {
+                        currentUser.balance = remoteBal;
+                        showDepositRefreshFeedback(`Balance updated: ${remoteBal.toFixed(2)} LKR`, true);
+                    }
+                    if (typeof remote.wagerRequired === 'number') currentUser.wagerRequired = Math.max(Number(currentUser.wagerRequired)||0, Number(remote.wagerRequired)||0);
+                    if (typeof remote.wageredAmount === 'number') currentUser.wageredAmount = Math.max(Number(currentUser.wageredAmount)||0, Number(remote.wageredAmount)||0);
                     localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser));
                     updateUI();
                     const balEl = document.getElementById('deposit-modal-balance');
                     if (balEl) balEl.textContent = `${Number(currentUser.balance).toFixed(2)} LKR`;
-                    showDepositRefreshFeedback(`Balance updated: ${Number(currentUser.balance).toFixed(2)} LKR`, true);
                 } else {
                     showDepositRefreshFeedback('No remote balance yet. Ask agent to deposit to your Player ID.', false);
                 }
@@ -4107,6 +4213,7 @@
                 won
             });
             localStorage.setItem('fxbet_my_aviator_history', JSON.stringify(myAviatorHistory));
+            persistBalance({ wagerStake: stake });
             updateUI();
         }
 
@@ -4292,9 +4399,10 @@
             avPhase = 'flying';
             avMult = 1.00;
             const r = Math.random();
-            if (r < 0.22) avCrashAt = Number((1.08 + Math.random() * 0.45).toFixed(2));
-            else if (r < 0.75) avCrashAt = Number((1.55 + Math.random() * 2.4).toFixed(2));
-            else avCrashAt = Number((4.0 + Math.random() * 6.5).toFixed(2));
+            if (r < 0.28) avCrashAt = Number((1.01 + Math.random() * 0.49).toFixed(2));
+            else if (r < 0.72) avCrashAt = Number((1.50 + Math.random() * 2.5).toFixed(2));
+            else if (r < 0.92) avCrashAt = Number((4.0 + Math.random() * 6.0).toFixed(2));
+            else avCrashAt = Number((10.0 + Math.random() * 25.0).toFixed(2));
 
             document.getElementById('av-waiting-box').classList.add('hidden');
             document.getElementById('av-flewaway-box').classList.add('hidden');
@@ -4304,15 +4412,19 @@
                 if (avBets[p] && avBets[p].queued) {
                     avBets[p].queued = false;
                     avBets[p].active = true;
+                    avBets[p].cashedOut = false;
                 }
             });
             updateAviatorButtonsUI();
 
             avFlightTimer = setInterval(() => {
-                avMult = Number((avMult + 0.02 + avMult * 0.012).toFixed(2));
+                if (avPhase !== 'flying') { stopAviatorLoops(); return; }
+                const step = 0.01 + avMult * 0.018;
+                avMult = Number((avMult + step).toFixed(2));
+                if (avMult > avCrashAt) avMult = Number(avCrashAt.toFixed(2));
                 document.getElementById('av-mult-display').textContent = avMult.toFixed(2) + 'x';
 
-                const progress = Math.min(1, (avMult - 1) / 3.5);
+                const progress = Math.min(1, Math.log(Math.max(avMult, 1.01)) / Math.log(Math.max(avCrashAt, 2)));
                 const planeXPercent = 18 + progress * 64;
                 const planeYPercent = 78 - Math.pow(progress, 0.72) * 56;
                 const planeEl = document.getElementById('av-plane');
@@ -4376,11 +4488,21 @@
                 }
             });
             localStorage.setItem('fxbet_my_aviator_history', JSON.stringify(myAviatorHistory));
+            persistBalance();
             updateUI();
 
             let cd = 4;
+            avPhase = 'waiting';
             document.getElementById('av-countdown').textContent = cd + 's';
             document.getElementById('av-waiting-box').classList.remove('hidden');
+            const planeElReset = document.getElementById('av-plane');
+            if (planeElReset) { planeElReset.style.left = '18%'; planeElReset.style.top = '78%'; }
+            const lineElR = document.getElementById('av-curve-line');
+            const areaElR = document.getElementById('av-curve-area');
+            if (lineElR) lineElR.setAttribute('d', 'M 0 300 Q 20 295 40 280');
+            if (areaElR) areaElR.setAttribute('d', 'M 0 300 Q 20 295 40 280 L 40 300 Z');
+            const multDisp = document.getElementById('av-mult-display');
+            if (multDisp) multDisp.textContent = '1.00x';
 
             avWaitTimer = setInterval(() => {
                 cd--;
@@ -4414,7 +4536,9 @@
                     won: true
                 });
                 localStorage.setItem('fxbet_my_aviator_history', JSON.stringify(myAviatorHistory));
+                const cashedStake = currentBet.amount;
                 avBets[panel] = null;
+                persistBalance({ wagerStake: cashedStake });
                 updateUI();
                 return;
             }
@@ -4423,6 +4547,7 @@
                 currentUser.balance = Number(((Number(currentUser.balance) || 0) + currentBet.amount).toFixed(2));
                 avBets[panel] = null;
                 avRoundOddDisplay[panel] = '0.00 LKR';
+                persistBalance();
                 updateUI();
                 return;
             }
@@ -4444,6 +4569,7 @@
                 avBets[panel] = { amount, queued: false, active: true, cashedOut: false };
                 avRoundOddDisplay[panel] = `Active: ${amount.toFixed(2)} LKR`;
             }
+            persistBalance({ wagerStake: amount });
             updateUI();
         }
 
@@ -4623,6 +4749,7 @@
             if (!s) return;
             if (s.queued && currentUser) {
                 currentUser.balance = Number((Number(currentUser.balance) + s.stake).toFixed(2));
+                persistBalance();
                 updateUI();
             }
             s.queued = false;
@@ -4657,11 +4784,12 @@
                 if (currentUser.balance >= stake) {
                     currentUser.balance = Number((currentUser.balance - stake).toFixed(2));
                     s.stake = stake;
-                    if (crashPhase === 'countdown') {
-                        s.queued = true;
-                    } else if (crashPhase === 'flying') {
+                    if (crashPhase === 'flying') {
                         s.active = true;
+                    } else {
+                        s.queued = true;
                     }
+                    persistBalance({ wagerStake: stake });
                     updateUI();
                 }
             }
@@ -4702,6 +4830,7 @@
                     won: true
                 });
                 localStorage.setItem('fxbet_my_crash_history', JSON.stringify(myCrashHistory));
+                persistBalance({ wagerStake: s.stake });
                 updateUI();
                 renderCrashStatsAndFeed();
                 updateCrashSlotButtonsUI();
@@ -4711,6 +4840,7 @@
             if (s.queued) {
                 s.queued = false;
                 currentUser.balance = Number((currentUser.balance + s.stake).toFixed(2));
+                persistBalance();
                 updateUI();
                 updateCrashSlotButtonsUI();
                 return;
@@ -4730,10 +4860,9 @@
             s.stake = stake;
             s.cashedMult = null;
             s.win = 0;
+            s.active = false;
 
-            if (crashPhase === 'countdown') {
-                s.queued = true;
-            } else if (crashPhase === 'flying') {
+            if (crashPhase === 'flying') {
                 s.active = true;
             } else {
                 s.queued = true;
@@ -4741,6 +4870,7 @@
 
             crashNumberOfBets += 1;
             crashTotalBetsLkr = Number((crashTotalBetsLkr + stake).toFixed(1));
+            persistBalance({ wagerStake: stake });
             updateUI();
             renderCrashStatsAndFeed();
             updateCrashSlotButtonsUI();
@@ -4834,25 +4964,38 @@
                     if (cdTicks >= 24) {
                         crashPhase = 'flying';
                         crashMult = 1.00;
+                        crashTargetMult = Number((1.20 + Math.random() * 4.5).toFixed(2));
                         document.getElementById('crash-ring-loader').classList.add('hidden');
                         document.getElementById('crash-flight-stage').classList.remove('hidden');
                         document.getElementById('crash-countdown-ring').classList.add('hidden');
                         document.getElementById('crash-end-banner').classList.add('hidden');
                         document.getElementById('crash-live-mult-wrap').classList.remove('hidden');
-                        document.getElementById('crash-plane-sprite').classList.remove('hidden');
+                        const planeStart = document.getElementById('crash-plane-sprite');
+                        if (planeStart) {
+                            planeStart.classList.remove('hidden');
+                            planeStart.style.left = '16%';
+                            planeStart.style.top = '68%';
+                        }
+                        const multStart = document.getElementById('crash-live-mult');
+                        if (multStart) multStart.textContent = '1.00x';
 
                         [1, 2, 3].forEach(slot => {
-                            if (crashSlotState[slot].queued) {
-                                crashSlotState[slot].queued = false;
-                                crashSlotState[slot].active = true;
+                            const st = crashSlotState[slot];
+                            if (st.queued) {
+                                st.queued = false;
+                                st.active = true;
+                                st.cashedMult = null;
+                                st.win = 0;
                             }
                         });
                         updateCrashSlotButtonsUI();
                     }
                 } else if (crashPhase === 'flying') {
-                    crashMult = Number((crashMult + 0.03 + crashMult * 0.015).toFixed(2));
+                    const cStep = 0.02 + crashMult * 0.02;
+                    crashMult = Number((crashMult + cStep).toFixed(2));
+                    if (crashMult > crashTargetMult) crashMult = Number(crashTargetMult.toFixed(2));
                     const multEl = document.getElementById('crash-live-mult');
-                    if (multEl) multEl.textContent = `${crashMult.toFixed(2)}x`;
+                    if (multEl) multEl.textContent = crashMult.toFixed(2) + 'x';
 
                     const prog = Math.min(1, (crashMult - 1) / 3.2);
                     const planeEl = document.getElementById('crash-plane-sprite');
@@ -4893,11 +5036,13 @@
                             }
                         });
                         localStorage.setItem('fxbet_my_crash_history', JSON.stringify(myCrashHistory));
+                        persistBalance();
                         updateCrashSlotButtonsUI();
                     }
                 } else if (crashPhase === 'ended') {
                     crashPhase = 'next_wait';
                     crashCountdown = 6;
+                    cdTicks = 0;
                     document.getElementById('crash-end-banner').classList.add('hidden');
                     document.getElementById('crash-live-mult-wrap').classList.add('hidden');
                     document.getElementById('crash-plane-sprite').classList.add('hidden');
@@ -4921,17 +5066,29 @@
                         cdTicks = 0;
                         crashPhase = 'flying';
                         crashMult = 1.00;
-                        crashTargetMult = Number((1.35 + Math.random() * 3.8).toFixed(2));
+                        crashTargetMult = Number((1.20 + Math.random() * 4.5).toFixed(2));
+                        document.getElementById('crash-end-banner').classList.add('hidden');
                         document.getElementById('crash-countdown-ring').classList.add('hidden');
                         document.getElementById('crash-live-mult-wrap').classList.remove('hidden');
-                        document.getElementById('crash-plane-sprite').classList.remove('hidden');
+                        const planeEl2 = document.getElementById('crash-plane-sprite');
+                        if (planeEl2) {
+                            planeEl2.classList.remove('hidden');
+                            planeEl2.style.left = '16%';
+                            planeEl2.style.top = '68%';
+                        }
+                        const multEl2 = document.getElementById('crash-live-mult');
+                        if (multEl2) multEl2.textContent = '1.00x';
 
                         [1, 2, 3].forEach(slot => {
-                            if (crashSlotState[slot].queued) {
-                                crashSlotState[slot].queued = false;
-                                crashSlotState[slot].active = true;
+                            const st = crashSlotState[slot];
+                            if (st.queued) {
+                                st.queued = false;
+                                st.active = true;
+                                st.cashedMult = null;
+                                st.win = 0;
                             }
                         });
+                        seedCrashLiveRows();
                         updateCrashSlotButtonsUI();
                     }
                 }
@@ -5148,6 +5305,7 @@
             }
 
             currentUser.balance = Number((currentUser.balance - stake).toFixed(2));
+            persistBalance({ wagerStake: stake });
             updateUI();
             updatePlinkoControlsUI();
 
@@ -5194,6 +5352,9 @@
 
                     if (payout > 0) {
                         currentUser.balance = Number((currentUser.balance + payout).toFixed(2));
+                        persistBalance();
+                    } else {
+                        persistBalance();
                     }
 
                     const bucketEl = document.getElementById(`plinko-bucket-${bucketIdx}`);
@@ -5403,6 +5564,7 @@
             }
 
             currentUser.balance = Number((currentUser.balance - stake).toFixed(2));
+            persistBalance({ wagerStake: stake });
             aofStake = stake;
             aofActiveRound = true;
             aofCurrentRowFromBottom = 0;
@@ -5463,6 +5625,7 @@
                     won: false
                 });
                 localStorage.setItem('fxbet_my_aviator_history', JSON.stringify(myAviatorHistory));
+                persistBalance();
                 updateUI();
                 return;
             }
@@ -5504,6 +5667,7 @@
             const payout = Number(aofCurrentPayout.toFixed(2));
             const finalMult = aofCurrentMultiplier;
             currentUser.balance = Number((Number(currentUser.balance) + payout).toFixed(2));
+            persistBalance();
             aofActiveRound = false;
 
             renderAppleOfFortuneGrid(true);
@@ -5555,6 +5719,7 @@
 
             miniGameBusy = true;
             currentUser.balance = Number((currentUser.balance - stake).toFixed(2));
+            persistBalance({ wagerStake: stake });
             updateUI();
 
             const playBtn = document.getElementById('minigame-play-btn');
@@ -5577,6 +5742,7 @@
             if (won) {
                 currentUser.balance = Number((currentUser.balance + payout).toFixed(2));
             }
+            persistBalance();
             myAviatorHistory.unshift({
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 bet: stake.toFixed(2),
@@ -5725,10 +5891,32 @@
             if (!currentUser || !window.fxFirebase || !window.fxFirebase.loadUserRecord) return;
             try {
                 const remote = await window.fxFirebase.loadUserRecord(currentUser.username);
-                if (remote && typeof remote.balance === 'number') {
-                    const remoteBal = Number(remote.balance) || 0;
-                    if (Math.abs(remoteBal - Number(currentUser.balance || 0)) > 0.009) {
-                        currentUser.balance = remoteBal;
+                if (remote) {
+                    ensureWagerFields(currentUser);
+                    // Prefer remote wager fields if present
+                    if (typeof remote.wagerRequired === 'number') currentUser.wagerRequired = Number(remote.wagerRequired) || currentUser.wagerRequired;
+                    if (typeof remote.wageredAmount === 'number') currentUser.wageredAmount = Number(remote.wageredAmount) || currentUser.wageredAmount;
+                    if (typeof remote.totalDeposited === 'number') currentUser.totalDeposited = Number(remote.totalDeposited) || currentUser.totalDeposited;
+
+                    if (typeof remote.balance === 'number') {
+                        const remoteBal = Number(remote.balance) || 0;
+                        const localBal = Number(currentUser.balance || 0);
+                        const recentlyLocal = (Date.now() - lastLocalBalanceWriteAt) < 12000;
+                        // Agent deposit: remote higher → apply increase + set 1:1 wager requirement
+                        if (remoteBal > localBal + 0.009) {
+                            const depositAmt = Number((remoteBal - localBal).toFixed(2));
+                            currentUser.balance = remoteBal;
+                            currentUser.totalDeposited = Number((Number(currentUser.totalDeposited) + depositAmt).toFixed(2));
+                            currentUser.wagerRequired = Number((Number(currentUser.wagerRequired) + depositAmt * WAGER_MULTIPLIER).toFixed(2));
+                            try { localStorage.setItem('fxbet_gw_user', JSON.stringify(currentUser)); } catch (_) {}
+                        } else if (remoteBal < localBal - 0.009) {
+                            // Do NOT overwrite local wins/losses with stale remote unless remote is much newer and we didn't write recently
+                            if (!recentlyLocal) {
+                                // Push local (game-updated) balance back to Firebase
+                                if (window.fxFirebase.syncUserRecord) window.fxFirebase.syncUserRecord(currentUser);
+                            }
+                        }
+                        // equal → nothing
                     }
                 }
                 // Sync pending withdrawal codes → Successful when agent processes
